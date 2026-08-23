@@ -1,0 +1,49 @@
+{
+  "create_event": {
+    "description": "Create a calendar event.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "date": { "type": "string", "minLength": 8 },
+        "attendees": { "type": "array", "items": { "type": "string" }, "maxItems": 10 },
+        "location": {
+          "type": "object",
+          "properties": {
+            "city": { "type": "string" },
+            "country": { "type": "string" }
+          },
+          "required": ["city"]
+        }
+      },
+      "required": ["title", "date"],
+      "additionalProperties": false
+    }
+  },
+  "search_flights": {
+    "description": "Search flights between two airports.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "origin": { "type": "string", "minLength": 3, "maxLength": 3 },
+        "destination": { "type": "string", "minLength": 3, "maxLength": 3 },
+        "passengers": { "type": "integer", "minimum": 1, "maximum": 9 },
+        "cabin_class": { "type": "string", "enum": ["economy", "premium", "business", "first"] }
+      },
+      "required": ["origin", "destination", "passengers"],
+      "additionalProperties": false
+    }
+  },
+  "set_thermostat": {
+    "description": "Set a smart thermostat's target temperature and mode.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "target_temp": { "type": "number", "minimum": 50, "maximum": 90 },
+        "mode": { "type": "string", "enum": ["heat", "cool", "auto"] }
+      },
+      "required": ["target_temp", "mode"],
+      "additionalProperties": false
+    }
+  }
+}

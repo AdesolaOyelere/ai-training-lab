@@ -1,0 +1,138 @@
+{
+  "n_calls": 14,
+  "accuracy": 1.0,
+  "items": [
+    {
+      "id": "valid-minimal-event",
+      "tool": "create_event",
+      "expect_valid": true,
+      "actual_valid": true,
+      "matched": true,
+      "errors": []
+    },
+    {
+      "id": "valid-nested-event",
+      "tool": "create_event",
+      "expect_valid": true,
+      "actual_valid": true,
+      "matched": true,
+      "errors": []
+    },
+    {
+      "id": "missing-required-date",
+      "tool": "create_event",
+      "expect_valid": false,
+      "actual_valid": false,
+      "matched": true,
+      "errors": [
+        "$.date: required property missing"
+      ]
+    },
+    {
+      "id": "unexpected-extra-property",
+      "tool": "create_event",
+      "expect_valid": false,
+      "actual_valid": false,
+      "matched": true,
+      "errors": [
+        "$.duration_minutes: additional property not allowed"
+      ]
+    },
+    {
+      "id": "too-many-attendees",
+      "tool": "create_event",
+      "expect_valid": false,
+      "actual_valid": false,
+      "matched": true,
+      "errors": [
+        "$.attendees: expected at most 10 items, got 11"
+      ]
+    },
+    {
+      "id": "nested-location-missing-city",
+      "tool": "create_event",
+      "expect_valid": false,
+      "actual_valid": false,
+      "matched": true,
+      "errors": [
+        "$.location.city: required property missing"
+      ]
+    },
+    {
+      "id": "valid-flight-search",
+      "tool": "search_flights",
+      "expect_valid": true,
+      "actual_valid": true,
+      "matched": true,
+      "errors": []
+    },
+    {
+      "id": "passengers-out-of-range",
+      "tool": "search_flights",
+      "expect_valid": false,
+      "actual_valid": false,
+      "matched": true,
+      "errors": [
+        "$.passengers: 15 exceeds maximum 9"
+      ]
+    },
+    {
+      "id": "invalid-cabin-class-enum",
+      "tool": "search_flights",
+      "expect_valid": false,
+      "actual_valid": false,
+      "matched": true,
+      "errors": [
+        "$.cabin_class: 'middle' is not one of ['economy', 'premium', 'business', 'first']"
+      ]
+    },
+    {
+      "id": "origin-code-too-short",
+      "tool": "search_flights",
+      "expect_valid": false,
+      "actual_valid": false,
+      "matched": true,
+      "errors": [
+        "$.origin: length 2 is below minLength 3"
+      ]
+    },
+    {
+      "id": "valid-thermostat",
+      "tool": "set_thermostat",
+      "expect_valid": true,
+      "actual_valid": true,
+      "matched": true,
+      "errors": []
+    },
+    {
+      "id": "temp-as-bool-not-number",
+      "tool": "set_thermostat",
+      "expect_valid": false,
+      "actual_valid": false,
+      "matched": true,
+      "errors": [
+        "$.target_temp: expected type 'number', got boolean"
+      ]
+    },
+    {
+      "id": "mode-wrong-type",
+      "tool": "set_thermostat",
+      "expect_valid": false,
+      "actual_valid": false,
+      "matched": true,
+      "errors": [
+        "$.mode: expected type 'string', got list"
+      ]
+    },
+    {
+      "id": "unknown-tool",
+      "tool": "delete_calendar",
+      "expect_valid": false,
+      "actual_valid": false,
+      "matched": true,
+      "errors": [
+        "unknown tool: 'delete_calendar'"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "title": "Function Schema Validator",
+  "slug": "function-schema-validator",
+  "category": "06-agentic-tasks",
+  "status": "done",
+  "skills": ["schema-validation", "tool-use", "recursion", "python"],
+  "summary": "Validates tool-call arguments against a nested JSON-Schema-lite function spec (types, required fields, enums, nested objects/arrays, numeric bounds), reporting every violation with a JSON-path, not just the first."
+}

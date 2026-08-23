@@ -1,0 +1,14 @@
+{"id": "valid-minimal-event", "tool": "create_event", "arguments": {"title": "Standup", "date": "2026-08-24"}, "expect_valid": true}
+{"id": "valid-nested-event", "tool": "create_event", "arguments": {"title": "Offsite", "date": "2026-09-01", "attendees": ["ada", "grace"], "location": {"city": "Austin", "country": "US"}}, "expect_valid": true}
+{"id": "missing-required-date", "tool": "create_event", "arguments": {"title": "No date set"}, "expect_valid": false}
+{"id": "unexpected-extra-property", "tool": "create_event", "arguments": {"title": "Standup", "date": "2026-08-24", "duration_minutes": 30}, "expect_valid": false}
+{"id": "too-many-attendees", "tool": "create_event", "arguments": {"title": "All-hands", "date": "2026-08-25", "attendees": ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k"]}, "expect_valid": false}
+{"id": "nested-location-missing-city", "tool": "create_event", "arguments": {"title": "Trip", "date": "2026-10-01", "location": {"country": "FR"}}, "expect_valid": false}
+{"id": "valid-flight-search", "tool": "search_flights", "arguments": {"origin": "AUS", "destination": "SFO", "passengers": 2, "cabin_class": "economy"}, "expect_valid": true}
+{"id": "passengers-out-of-range", "tool": "search_flights", "arguments": {"origin": "AUS", "destination": "SFO", "passengers": 15}, "expect_valid": false}
+{"id": "invalid-cabin-class-enum", "tool": "search_flights", "arguments": {"origin": "AUS", "destination": "SFO", "passengers": 1, "cabin_class": "middle"}, "expect_valid": false}
+{"id": "origin-code-too-short", "tool": "search_flights", "arguments": {"origin": "LA", "destination": "SFO", "passengers": 1}, "expect_valid": false}
+{"id": "valid-thermostat", "tool": "set_thermostat", "arguments": {"target_temp": 72, "mode": "cool"}, "expect_valid": true}
+{"id": "temp-as-bool-not-number", "tool": "set_thermostat", "arguments": {"target_temp": true, "mode": "cool"}, "expect_valid": false}
+{"id": "mode-wrong-type", "tool": "set_thermostat", "arguments": {"target_temp": 68, "mode": ["cool"]}, "expect_valid": false}
+{"id": "unknown-tool", "tool": "delete_calendar", "arguments": {"id": "abc"}, "expect_valid": false}
