@@ -1,0 +1,79 @@
+{
+  "n_tasks": 9,
+  "accuracy": 0.4444,
+  "label_match_rate": 1.0,
+  "items": [
+    {
+      "id": "engineering-names",
+      "question": "List the names of all employees in Engineering.",
+      "expect_correct": true,
+      "actual_correct": true,
+      "matched": true,
+      "error": null
+    },
+    {
+      "id": "dept-headcount",
+      "question": "How many employees are in each department (name and count)?",
+      "expect_correct": true,
+      "actual_correct": true,
+      "matched": true,
+      "error": null
+    },
+    {
+      "id": "sales-total-salary-wrong-dept",
+      "question": "Total salary paid to the Sales department.",
+      "expect_correct": false,
+      "actual_correct": false,
+      "matched": true,
+      "error": null
+    },
+    {
+      "id": "avg-salary-syntax-error",
+      "question": "Average salary across all employees.",
+      "expect_correct": false,
+      "actual_correct": false,
+      "matched": true,
+      "error": "near \"SELEKT\": syntax error"
+    },
+    {
+      "id": "hired-after-2019-ordered-correct",
+      "question": "List names of employees hired after 2019, ordered by hire year ascending.",
+      "expect_correct": true,
+      "actual_correct": true,
+      "matched": true,
+      "error": null
+    },
+    {
+      "id": "hired-after-2019-wrong-order",
+      "question": "List names of employees hired after 2019, ordered by hire year ascending.",
+      "expect_correct": false,
+      "actual_correct": false,
+      "matched": true,
+      "error": null
+    },
+    {
+      "id": "highest-paid-department",
+      "question": "Which department has the highest total salary?",
+      "expect_correct": true,
+      "actual_correct": true,
+      "matched": true,
+      "error": null
+    },
+    {
+      "id": "hired-2020-or-later-boundary",
+      "question": "Names of employees hired in 2020 or later.",
+      "expect_correct": false,
+      "actual_correct": false,
+      "matched": true,
+      "error": null
+    },
+    {
+      "id": "marketing-employee-count-typo-column",
+      "question": "How many employees work in Marketing?",
+      "expect_correct": false,
+      "actual_correct": false,
+      "matched": true,
+      "error": "no such column: deprtment_id"
+    }
+  ]
+}

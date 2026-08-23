@@ -1,0 +1,8 @@
+{
+  "title": "SQL Query Tasks, Result-Set Graded",
+  "slug": "sql-query-tasks-graded",
+  "category": "09-reasoning-datasets",
+  "status": "done",
+  "skills": ["nl-to-sql", "sqlite3", "result-set-grading", "python"],
+  "summary": "Grades NL->SQL by executing candidate and reference queries against an in-memory sqlite3 database and comparing result sets, not query text."
+}

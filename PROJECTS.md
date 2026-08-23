@@ -42,6 +42,7 @@ The table below is generated from each project's `meta.json` (run
 | [Factual QA with Citations](09-reasoning-datasets/factual-qa-with-citations/) | `09-reasoning-datasets` | ✅ | A citation-grounded QA dataset with a verifier that checks each answer's citations point to real source sentences and that those sentences actually support the answer. |
 | [Logic Puzzles with Checkers](09-reasoning-datasets/logic-puzzles-with-checkers/) | `09-reasoning-datasets` | ✅ | Logic puzzles (seating, number placement, knights-and-knaves) each paired with a programmatic checker that validates any candidate solution by the rules, not by string match. |
 | [Math Word Problems (Graded)](09-reasoning-datasets/math-word-problems-graded/) | `09-reasoning-datasets` | ✅ | A math word-problem dataset with a robust final-answer checker that normalizes numbers, treats equivalent fractions as equal, and matches text labels — then grades a whole set by type. |
+| [SQL Query Tasks, Result-Set Graded](09-reasoning-datasets/sql-query-tasks-graded/) | `09-reasoning-datasets` | ✅ | Grades NL->SQL by executing candidate and reference queries against an in-memory sqlite3 database and comparing result sets, not query text. |
 | [JSONL Validator](10-tooling/jsonl-validator/) | `10-tooling` | ✅ | A dependency-free CLI that lints JSONL datasets — valid JSON, required and typed fields, unique keys — and exits non-zero on problems so it fits CI. |
 | [Results to Markdown](10-tooling/results-to-markdown/) | `10-tooling` | ✅ | Renders a metrics JSON file into a clean Markdown report — key/value table for scalars, dotted keys for nested objects, and a column table for lists of records. |
 | [Token & Cost Counter](10-tooling/token-counter/) | `10-tooling` | ✅ | A CLI that estimates token counts with a transparent heuristic and computes exact API cost from a per-model price table, for budgeting text or sizing a JSONL dataset. |
@@ -153,7 +154,7 @@ The table below is generated from each project's `meta.json` (run
 - ⬜ `code-review-qa-pairs` — review question/answer pairs
 - ✅ `factual-qa-with-citations` — answers with source citations
 - ⬜ `unit-conversion-dataset` — conversions with a checker
-- ⬜ `sql-query-tasks-graded` — NL -> SQL with result-set checking
+- ✅ `sql-query-tasks-graded` — NL -> SQL with result-set checking
 - ⬜ `reading-comprehension-set` — passage + Q + graded answer
 - ⬜ `commonsense-reasoning-set` — commonsense items with rationales
 - ⬜ `multistep-arithmetic-graded` — multi-step arithmetic with checks
