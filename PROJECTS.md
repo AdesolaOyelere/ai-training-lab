@@ -39,6 +39,7 @@ The table below is generated from each project's `meta.json` (run
 | [Stratified Leakage-Safe Split](07-finetuning/train-val-split-stratified/) | `07-finetuning` | ✅ | Splits a labeled dataset into train/val/test that preserves class balance and prevents leakage by keeping duplicate texts in the same split — deterministic given a seed. |
 | [Annotation Edge-Case Catalog](08-annotation-guidelines/edge-case-catalog/) | `08-annotation-guidelines` | ✅ | An edge-case handbook for sentiment annotation (negation, mixed, sarcasm, comparison, rhetorical, conditional) plus a detector that flags which tricky rule applies, kept in sync with the doc via gold routing. |
 | [Summary Quality Rubric](08-annotation-guidelines/summary-quality-rubric/) | `08-annotation-guidelines` | ✅ | An annotation handbook for rating summary quality (coverage, faithfulness, conciseness, fluency) with a faithfulness gate, plus executable rubric code that reproduces every gold calibration label. |
+| [Constraint Satisfaction Puzzles](09-reasoning-datasets/constraint-satisfaction-puzzles/) | `09-reasoning-datasets` | ✅ | A general backtracking CSP solver (variables, domains, constraints) applied to 4x4 Latin-square puzzles, with a solution self-check independent of the solver's own pruning logic. |
 | [Factual QA with Citations](09-reasoning-datasets/factual-qa-with-citations/) | `09-reasoning-datasets` | ✅ | A citation-grounded QA dataset with a verifier that checks each answer's citations point to real source sentences and that those sentences actually support the answer. |
 | [Logic Puzzles with Checkers](09-reasoning-datasets/logic-puzzles-with-checkers/) | `09-reasoning-datasets` | ✅ | Logic puzzles (seating, number placement, knights-and-knaves) each paired with a programmatic checker that validates any candidate solution by the rules, not by string match. |
 | [Math Word Problems (Graded)](09-reasoning-datasets/math-word-problems-graded/) | `09-reasoning-datasets` | ✅ | A math word-problem dataset with a robust final-answer checker that normalizes numbers, treats equivalent fractions as equal, and matches text labels — then grades a whole set by type. |
@@ -158,7 +159,7 @@ The table below is generated from each project's `meta.json` (run
 - ⬜ `reading-comprehension-set` — passage + Q + graded answer
 - ⬜ `commonsense-reasoning-set` — commonsense items with rationales
 - ⬜ `multistep-arithmetic-graded` — multi-step arithmetic with checks
-- ⬜ `constraint-satisfaction-puzzles` — CSPs with solvers as checkers
+- ✅ `constraint-satisfaction-puzzles` — CSPs with solvers as checkers
 
 ### 10 · Tooling, CLIs & Mini-Apps
 - ✅ `jsonl-validator` — CLI that lints and validates JSONL datasets

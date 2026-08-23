@@ -1,0 +1,8 @@
+{
+  "title": "Constraint Satisfaction Puzzles",
+  "slug": "constraint-satisfaction-puzzles",
+  "category": "09-reasoning-datasets",
+  "status": "done",
+  "skills": ["csp", "backtracking-search", "algorithms", "python"],
+  "summary": "A general backtracking CSP solver (variables, domains, constraints) applied to 4x4 Latin-square puzzles, with a solution self-check independent of the solver's own pruning logic."
+}
