@@ -32,6 +32,7 @@ The table below is generated from each project's `meta.json` (run
 | [Agent Trajectory Scorer](06-agentic-tasks/agent-trajectory-scorer/) | `06-agentic-tasks` | ✅ | Scores an agent trajectory against a rubric — success, efficiency vs optimal steps, action validity, and loop avoidance — with a weighted overall for tracking agent quality. |
 | [Function Schema Validator](06-agentic-tasks/function-schema-validator/) | `06-agentic-tasks` | ✅ | Validates tool-call arguments against a nested JSON-Schema-lite function spec (types, required fields, enums, nested objects/arrays, numeric bounds), reporting every violation with a JSON-path, not just the first. |
 | [ReAct Agent (Mini)](06-agentic-tasks/react-agent-mini/) | `06-agentic-tasks` | ✅ | A minimal ReAct loop (thought -> action -> observation -> answer) over safe mock tools, with a pluggable policy, full trace recording, and step/tool guards. |
+| [Retry and Recovery Eval](06-agentic-tasks/retry-and-recovery-eval/) | `06-agentic-tasks` | ✅ | Scores whether a scripted agent-loop policy recovers from injected tool failures within a retry budget, and catches the pathological case where a naive policy never gives up. |
 | [Tool-Calling Eval Harness](06-agentic-tasks/tool-calling-eval-harness/) | `06-agentic-tasks` | ✅ | Scores an agent's tool calls on schema validity, tool selection, and argument correctness against a tool catalog and expected calls, rolled up into tracked rates. |
 | [Chat Format Converter](07-finetuning/chat-format-converter/) | `07-finetuning` | ✅ | Converts SFT chat data between ShareGPT, OpenAI messages, and prompt/response formats via a single normalized representation, with validation and clear errors. |
 | [Dataset Decontamination](07-finetuning/dataset-decontamination/) | `07-finetuning` | ✅ | Detects training examples that leak eval-benchmark content via n-gram shingle overlap; an inverted-index scan replaces a naive pairwise one, with the ~935x speedup measured, not assumed. |
@@ -127,7 +128,7 @@ The table below is generated from each project's `meta.json` (run
 - ⬜ `calculator-tool-agent` — arithmetic agent with a tool
 - ⬜ `file-ops-sandbox-tasks` — sandboxed file-operation tasks
 - ✅ `agent-trajectory-scorer` — score an agent trajectory against a rubric
-- ⬜ `retry-and-recovery-eval` — does the agent recover from errors
+- ✅ `retry-and-recovery-eval` — does the agent recover from errors
 - ⬜ `tool-selection-accuracy` — picks the right tool for the job
 
 ### 07 · Fine-tuning & Training

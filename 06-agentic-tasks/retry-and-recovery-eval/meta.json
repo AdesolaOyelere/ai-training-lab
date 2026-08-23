@@ -1,0 +1,8 @@
+{
+  "title": "Retry and Recovery Eval",
+  "slug": "retry-and-recovery-eval",
+  "category": "06-agentic-tasks",
+  "status": "done",
+  "skills": ["agentic-eval", "retry-policy", "failure-injection", "python"],
+  "summary": "Scores whether a scripted agent-loop policy recovers from injected tool failures within a retry budget, and catches the pathological case where a naive policy never gives up."
+}

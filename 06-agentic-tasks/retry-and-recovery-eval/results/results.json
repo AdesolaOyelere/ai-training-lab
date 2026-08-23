@@ -1,0 +1,89 @@
+{
+  "n_scenarios": 8,
+  "label_match_rate": 1.0,
+  "recovery_rate": 0.7143,
+  "n_needed_retry": 7,
+  "n_looped_forever": 1,
+  "items": [
+    {
+      "id": "immediate-success",
+      "policy": "reference",
+      "succeeded": true,
+      "gave_up": false,
+      "looped_forever": false,
+      "n_attempts": 1,
+      "recovered_after": 0,
+      "matched": true
+    },
+    {
+      "id": "recovers-after-1-failure",
+      "policy": "reference",
+      "succeeded": true,
+      "gave_up": false,
+      "looped_forever": false,
+      "n_attempts": 2,
+      "recovered_after": 1,
+      "matched": true
+    },
+    {
+      "id": "recovers-after-2-failures",
+      "policy": "reference",
+      "succeeded": true,
+      "gave_up": false,
+      "looped_forever": false,
+      "n_attempts": 3,
+      "recovered_after": 2,
+      "matched": true
+    },
+    {
+      "id": "recovers-right-at-budget-edge",
+      "policy": "reference",
+      "succeeded": true,
+      "gave_up": false,
+      "looped_forever": false,
+      "n_attempts": 4,
+      "recovered_after": 3,
+      "matched": true
+    },
+    {
+      "id": "gives-up-after-budget-exhausted",
+      "policy": "reference",
+      "succeeded": false,
+      "gave_up": true,
+      "looped_forever": false,
+      "n_attempts": 3,
+      "recovered_after": null,
+      "matched": true
+    },
+    {
+      "id": "malformed-result-then-recovers",
+      "policy": "reference",
+      "succeeded": true,
+      "gave_up": false,
+      "looped_forever": false,
+      "n_attempts": 2,
+      "recovered_after": 1,
+      "matched": true
+    },
+    {
+      "id": "timeout-then-recovers",
+      "policy": "reference",
+      "succeeded": true,
+      "gave_up": false,
+      "looped_forever": false,
+      "n_attempts": 3,
+      "recovered_after": 2,
+      "matched": true
+    },
+    {
+      "id": "naive-policy-never-gives-up",
+      "policy": "naive",
+      "succeeded": false,
+      "gave_up": false,
+      "looped_forever": true,
+      "n_attempts": 50,
+      "recovered_after": null,
+      "matched": true
+    }
+  ]
+}
