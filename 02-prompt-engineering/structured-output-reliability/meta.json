@@ -1,0 +1,8 @@
+{
+  "title": "Structured Output Reliability",
+  "slug": "structured-output-reliability",
+  "category": "02-prompt-engineering",
+  "status": "done",
+  "skills": ["json-repair", "structured-output", "prompt-engineering", "python"],
+  "summary": "Extracts and repairs JSON from raw model output (code fences, leading prose, trailing commas, single quotes), measuring raw vs post-repair parse success honestly."
+}

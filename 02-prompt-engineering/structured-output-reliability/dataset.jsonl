@@ -1,0 +1,15 @@
+{"id": "clean_object", "raw_text": "{\"name\": \"Ada\", \"age\": 36}", "should_parse": true}
+{"id": "clean_array", "raw_text": "[1, 2, 3]", "should_parse": true}
+{"id": "fenced_json", "raw_text": "```json\n{\"a\": 1}\n```", "should_parse": true}
+{"id": "fenced_no_lang", "raw_text": "```\n{\"a\": 1}\n```", "should_parse": true}
+{"id": "leading_prose", "raw_text": "Sure, here's the JSON:\n{\"a\": 1}", "should_parse": true}
+{"id": "leading_and_trailing_prose", "raw_text": "Here you go:\n{\"x\": 5}\nHope that helps!", "should_parse": true}
+{"id": "trailing_comma", "raw_text": "{\"a\": 1, \"b\": 2,}", "should_parse": true}
+{"id": "nested_trailing_comma", "raw_text": "{\"a\": {\"b\": 1,}, \"c\": 2}", "should_parse": true}
+{"id": "fenced_trailing_comma", "raw_text": "```json\n{\"a\": 1,}\n```", "should_parse": true}
+{"id": "single_quoted_object", "raw_text": "{'a': 1, 'b': 2}", "should_parse": true}
+{"id": "single_quoted_array", "raw_text": "['a', 'b', 'c']", "should_parse": true}
+{"id": "truncated_unclosed", "raw_text": "{\"a\": 1, \"b\": 2", "should_parse": false}
+{"id": "missing_colon", "raw_text": "{\"a\" 1}", "should_parse": false}
+{"id": "empty_response", "raw_text": "", "should_parse": false}
+{"id": "mixed_quotes_unsafe", "raw_text": "{'name': \"Ada\"}", "should_parse": false}

@@ -1,0 +1,147 @@
+{
+  "n_cases": 15,
+  "raw_parse_rate": 0.1333,
+  "post_repair_parse_rate": 0.7333,
+  "label_accuracy": 1.0,
+  "items": [
+    {
+      "id": "clean_object",
+      "should_parse": true,
+      "raw_parses": true,
+      "parses_after_repair": true,
+      "matched": true,
+      "repairs": []
+    },
+    {
+      "id": "clean_array",
+      "should_parse": true,
+      "raw_parses": true,
+      "parses_after_repair": true,
+      "matched": true,
+      "repairs": []
+    },
+    {
+      "id": "fenced_json",
+      "should_parse": true,
+      "raw_parses": false,
+      "parses_after_repair": true,
+      "matched": true,
+      "repairs": [
+        "stripped_code_fence"
+      ]
+    },
+    {
+      "id": "fenced_no_lang",
+      "should_parse": true,
+      "raw_parses": false,
+      "parses_after_repair": true,
+      "matched": true,
+      "repairs": [
+        "stripped_code_fence"
+      ]
+    },
+    {
+      "id": "leading_prose",
+      "should_parse": true,
+      "raw_parses": false,
+      "parses_after_repair": true,
+      "matched": true,
+      "repairs": [
+        "stripped_surrounding_prose"
+      ]
+    },
+    {
+      "id": "leading_and_trailing_prose",
+      "should_parse": true,
+      "raw_parses": false,
+      "parses_after_repair": true,
+      "matched": true,
+      "repairs": [
+        "stripped_surrounding_prose"
+      ]
+    },
+    {
+      "id": "trailing_comma",
+      "should_parse": true,
+      "raw_parses": false,
+      "parses_after_repair": true,
+      "matched": true,
+      "repairs": [
+        "removed_trailing_commas"
+      ]
+    },
+    {
+      "id": "nested_trailing_comma",
+      "should_parse": true,
+      "raw_parses": false,
+      "parses_after_repair": true,
+      "matched": true,
+      "repairs": [
+        "removed_trailing_commas"
+      ]
+    },
+    {
+      "id": "fenced_trailing_comma",
+      "should_parse": true,
+      "raw_parses": false,
+      "parses_after_repair": true,
+      "matched": true,
+      "repairs": [
+        "stripped_code_fence",
+        "removed_trailing_commas"
+      ]
+    },
+    {
+      "id": "single_quoted_object",
+      "should_parse": true,
+      "raw_parses": false,
+      "parses_after_repair": true,
+      "matched": true,
+      "repairs": [
+        "normalized_single_quotes"
+      ]
+    },
+    {
+      "id": "single_quoted_array",
+      "should_parse": true,
+      "raw_parses": false,
+      "parses_after_repair": true,
+      "matched": true,
+      "repairs": [
+        "normalized_single_quotes"
+      ]
+    },
+    {
+      "id": "truncated_unclosed",
+      "should_parse": false,
+      "raw_parses": false,
+      "parses_after_repair": false,
+      "matched": true,
+      "repairs": []
+    },
+    {
+      "id": "missing_colon",
+      "should_parse": false,
+      "raw_parses": false,
+      "parses_after_repair": false,
+      "matched": true,
+      "repairs": []
+    },
+    {
+      "id": "empty_response",
+      "should_parse": false,
+      "raw_parses": false,
+      "parses_after_repair": false,
+      "matched": true,
+      "repairs": []
+    },
+    {
+      "id": "mixed_quotes_unsafe",
+      "should_parse": false,
+      "raw_parses": false,
+      "parses_after_repair": false,
+      "matched": true,
+      "repairs": []
+    }
+  ]
+}
