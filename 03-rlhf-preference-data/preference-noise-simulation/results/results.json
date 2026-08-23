@@ -1,0 +1,38 @@
+{
+  "n_candidates": 10,
+  "noise_levels": [
+    0.0,
+    0.1,
+    0.2,
+    0.3,
+    0.4
+  ],
+  "monotonic_non_increasing": true,
+  "rows": [
+    {
+      "noise_level": 0.0,
+      "mean_spearman_correlation": 1.0,
+      "n_repeats": 25
+    },
+    {
+      "noise_level": 0.1,
+      "mean_spearman_correlation": 0.9481,
+      "n_repeats": 25
+    },
+    {
+      "noise_level": 0.2,
+      "mean_spearman_correlation": 0.8846,
+      "n_repeats": 25
+    },
+    {
+      "noise_level": 0.3,
+      "mean_spearman_correlation": 0.6887,
+      "n_repeats": 25
+    },
+    {
+      "noise_level": 0.4,
+      "mean_spearman_correlation": 0.4555,
+      "n_repeats": 25
+    }
+  ]
+}

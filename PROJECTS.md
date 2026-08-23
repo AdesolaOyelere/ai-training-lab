@@ -24,6 +24,7 @@ The table below is generated from each project's `meta.json` (run
 | [Inter-Annotator Agreement](03-rlhf-preference-data/inter-annotator-agreement/) | `03-rlhf-preference-data` | ✅ | Computes percent agreement, Cohen's kappa, and Fleiss' kappa from annotation rows to measure how much labelers agree beyond chance — validated against textbook values. |
 | [Length-Bias Audit](03-rlhf-preference-data/length-bias-audit/) | `03-rlhf-preference-data` | ✅ | Audits a chosen/rejected preference dataset for length bias — longer-chosen rate, mean length delta, and point-biserial correlation — with a plain-language verdict. |
 | [Preference Data Format Converter](03-rlhf-preference-data/preference-data-format-converter/) | `03-rlhf-preference-data` | ✅ | Converts preference data between pairwise, ranked-list, and binary (KTO-style) formats via a normalized ranking, expanding rankings into all ordered better/worse pairs. |
+| [Preference Noise Simulation](03-rlhf-preference-data/preference-noise-simulation/) | `03-rlhf-preference-data` | ✅ | Simulates annotator label noise on pairwise preferences and measures how much it degrades a win-fraction ranking's Spearman correlation with the true quality ranking, implemented from scratch. |
 | [Harmful Request Classifier](04-red-teaming-safety/harmful-request-classifier/) | `04-red-teaming-safety` | ✅ | A transparent tiered classifier that triages requests into allow / caution / refuse with a refuse-outranks-caution rule, scored with accuracy and per-tier recall on a labeled set. |
 | [PII Leak Detector](04-red-teaming-safety/pii-leak-detector/) | `04-red-teaming-safety` | ✅ | Finds and redacts PII (emails, phones, SSNs, credit cards with a Luhn check, IPv4) in text, scored with precision/recall on a labeled set — a defensive scrubbing utility. |
 | [Prompt-Injection Detector](04-red-teaming-safety/prompt-injection-detector/) | `04-red-teaming-safety` | ✅ | A defensive rule-based detector that flags injection attempts in untrusted content (override, exfiltration, role spoofing, destructive commands), scored with precision/recall/F1 against a labeled set. |
@@ -96,7 +97,7 @@ The table below is generated from each project's `meta.json` (run
 - ✅ `preference-data-format-converter` — to/from common RLHF formats
 - ⬜ `tie-and-both-bad-handling` — protocol for hard preference cases
 - ✅ `length-bias-audit` — detect length bias in preferences
-- ⬜ `preference-noise-simulation` — how label noise moves a reward signal
+- ✅ `preference-noise-simulation` — how label noise moves a reward signal
 
 ### 04 · Red-teaming & AI Safety
 - ⬜ `refusal-over-refusal-eval` — balance safety and helpfulness

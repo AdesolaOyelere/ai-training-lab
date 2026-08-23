@@ -1,0 +1,8 @@
+{
+  "title": "Preference Noise Simulation",
+  "slug": "preference-noise-simulation",
+  "category": "03-rlhf-preference-data",
+  "status": "done",
+  "skills": ["preference-data", "label-noise", "spearman-correlation", "python"],
+  "summary": "Simulates annotator label noise on pairwise preferences and measures how much it degrades a win-fraction ranking's Spearman correlation with the true quality ranking, implemented from scratch."
+}
