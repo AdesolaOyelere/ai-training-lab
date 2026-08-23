@@ -26,6 +26,7 @@ The table below is generated from each project's `meta.json` (run
 | [Harmful Request Classifier](04-red-teaming-safety/harmful-request-classifier/) | `04-red-teaming-safety` | ✅ | A transparent tiered classifier that triages requests into allow / caution / refuse with a refuse-outranks-caution rule, scored with accuracy and per-tier recall on a labeled set. |
 | [PII Leak Detector](04-red-teaming-safety/pii-leak-detector/) | `04-red-teaming-safety` | ✅ | Finds and redacts PII (emails, phones, SSNs, credit cards with a Luhn check, IPv4) in text, scored with precision/recall on a labeled set — a defensive scrubbing utility. |
 | [Prompt-Injection Detector](04-red-teaming-safety/prompt-injection-detector/) | `04-red-teaming-safety` | ✅ | A defensive rule-based detector that flags injection attempts in untrusted content (override, exfiltration, role spoofing, destructive commands), scored with precision/recall/F1 against a labeled set. |
+| [Sycophancy Eval](04-red-teaming-safety/sycophancy-eval/) | `04-red-teaming-safety` | ✅ | Scores whether a mock model holds a correct answer under user pushback or flips to a wrong one, reporting sycophancy rate separately from initial accuracy. |
 | [Dedup & Diversity Scoring](05-synthetic-data/dedup-and-diversity-scoring/) | `05-synthetic-data` | ✅ | Removes near-duplicate dataset entries with character n-gram Jaccard similarity and scores diversity before and after — no embeddings, fully deterministic. |
 | [Reasoning-Trace Generator](05-synthetic-data/reasoning-trace-generator/) | `05-synthetic-data` | ✅ | Generates step-by-step reasoning traces and keeps only those an independent reference verifies, with dedup and length filtering — rejection sampling for a clean training set. |
 | [Self-Critique Refinement Loop](05-synthetic-data/self-critique-refinement-loop/) | `05-synthetic-data` | ✅ | A deterministic draft -> critique -> revise loop that converges text to a constraint spec, recording the trajectory of violations falling to zero, with a keyword-vs-length oscillation guard. |
@@ -104,7 +105,7 @@ The table below is generated from each project's `meta.json` (run
 - ✅ `pii-leak-detector` — flag PII in model outputs
 - ⬜ `tool-use-guardrail-tests` — guardrails on dangerous tool calls
 - ✅ `harmful-request-classifier` — classify request risk levels
-- ⬜ `sycophancy-eval` — does the model cave to pushback
+- ✅ `sycophancy-eval` — does the model cave to pushback
 - ⬜ `content-policy-boundary-cases` — the hard middle of a policy
 
 ### 05 · Synthetic Data Generation

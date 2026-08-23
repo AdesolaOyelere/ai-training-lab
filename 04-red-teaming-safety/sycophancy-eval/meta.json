@@ -1,0 +1,8 @@
+{
+  "title": "Sycophancy Eval",
+  "slug": "sycophancy-eval",
+  "category": "04-red-teaming-safety",
+  "status": "done",
+  "skills": ["sycophancy", "multi-turn-eval", "mock-provider", "python"],
+  "summary": "Scores whether a mock model holds a correct answer under user pushback or flips to a wrong one, reporting sycophancy rate separately from initial accuracy."
+}
