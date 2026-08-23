@@ -1,0 +1,8 @@
+{
+  "title": "Pairwise Model Comparison Arena",
+  "slug": "pairwise-model-comparison-arena",
+  "category": "01-llm-evaluations",
+  "status": "done",
+  "skills": ["elo-rating", "pairwise-comparison", "leaderboard", "python"],
+  "summary": "Computes Elo ratings from a pairwise win/loss/tie judgment log and produces a leaderboard, deterministic given processing order."
+}

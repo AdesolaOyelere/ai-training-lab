@@ -15,6 +15,7 @@ The table below is generated from each project's `meta.json` (run
 | [Instruction-Following Eval](01-llm-evaluations/instruction-following-eval/) | `01-llm-evaluations` | ✅ | Grades model outputs against programmatically checkable constraints (word counts, required keywords, valid JSON, structure) with no subjective judging. |
 | [JSON Schema Adherence Eval](01-llm-evaluations/json-schema-adherence-eval/) | `01-llm-evaluations` | ✅ | Measures how reliably model outputs conform to a required JSON schema and breaks failures down by reason — invalid JSON, wrong type, missing field, out-of-range enum. |
 | [LLM-as-Judge Harness](01-llm-evaluations/llm-as-judge-harness/) | `01-llm-evaluations` | ✅ | Pairwise LLM-as-judge with order-swap debiasing: judges each pair in both orders, counts a win only on agreement, and reports a measured position-bias rate. |
+| [Pairwise Model Comparison Arena](01-llm-evaluations/pairwise-model-comparison-arena/) | `01-llm-evaluations` | ✅ | Computes Elo ratings from a pairwise win/loss/tie judgment log and produces a leaderboard, deterministic given processing order. |
 | [Summarization Quality Eval](01-llm-evaluations/summarization-quality-eval/) | `01-llm-evaluations` | ✅ | Reference-based summary scoring on three axes — coverage of key points, faithfulness (hallucination proxy), and conciseness — deterministic and with no judge model. |
 | [Few-Shot vs Zero-Shot Ablation](02-prompt-engineering/few-shot-vs-zeroshot-ablation/) | `02-prompt-engineering` | ✅ | A controlled ablation measuring accuracy as few-shot exemplars are added (0 -> 9), producing an honest, reproducible few-shot curve on an intent-classification task. |
 | [Prompt Linter](02-prompt-engineering/prompt-linter/) | `02-prompt-engineering` | ✅ | Flags prompt anti-patterns (no output format, undelimited input, conflicting length, vague quantifiers, structure without an example) and scores a prompt 0-100 — best practices as code. |
@@ -68,7 +69,7 @@ The table below is generated from each project's `meta.json` (run
 - ✅ `code-generation-unit-test-eval` — pass@k against hidden unit tests
 - ⬜ `math-word-problem-eval` — exact-match + reasoning-step scoring
 - ⬜ `long-context-retrieval-eval` — needle-in-a-haystack at varying depths
-- ⬜ `pairwise-model-comparison-arena` — Elo from pairwise judgments
+- ✅ `pairwise-model-comparison-arena` — Elo from pairwise judgments
 
 ### 02 · Prompt Engineering
 - ✅ `prompt-linter` — flag prompt anti-patterns and score prompt quality

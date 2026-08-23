@@ -1,0 +1,26 @@
+{
+  "n_judgments": 40,
+  "k": 32.0,
+  "leaderboard": [
+    {
+      "model": "model-a",
+      "rating": 1575.17
+    },
+    {
+      "model": "model-c",
+      "rating": 1554.71
+    },
+    {
+      "model": "model-b",
+      "rating": 1485.5
+    },
+    {
+      "model": "model-d",
+      "rating": 1468.8
+    },
+    {
+      "model": "model-e",
+      "rating": 1415.82
+    }
+  ]
+}
