@@ -1,0 +1,142 @@
+{
+  "n_problems": 5,
+  "pass@1": 0.68,
+  "pass@5": 1.0,
+  "problems": [
+    {
+      "id": "sum_digits",
+      "n": 5,
+      "c": 3,
+      "samples": [
+        {
+          "passed": true,
+          "error": null
+        },
+        {
+          "passed": true,
+          "error": null
+        },
+        {
+          "passed": false,
+          "error": "AssertionError"
+        },
+        {
+          "passed": true,
+          "error": null
+        },
+        {
+          "passed": false,
+          "error": "AssertionError"
+        }
+      ]
+    },
+    {
+      "id": "is_palindrome",
+      "n": 5,
+      "c": 3,
+      "samples": [
+        {
+          "passed": true,
+          "error": null
+        },
+        {
+          "passed": false,
+          "error": "AssertionError"
+        },
+        {
+          "passed": true,
+          "error": null
+        },
+        {
+          "passed": false,
+          "error": "AssertionError"
+        },
+        {
+          "passed": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "two_sum",
+      "n": 5,
+      "c": 3,
+      "samples": [
+        {
+          "passed": true,
+          "error": null
+        },
+        {
+          "passed": true,
+          "error": null
+        },
+        {
+          "passed": false,
+          "error": "TypeError: 'NoneType' object is not iterable"
+        },
+        {
+          "passed": false,
+          "error": "TypeError: 'NoneType' object is not iterable"
+        },
+        {
+          "passed": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "flatten",
+      "n": 5,
+      "c": 4,
+      "samples": [
+        {
+          "passed": true,
+          "error": null
+        },
+        {
+          "passed": false,
+          "error": "AssertionError"
+        },
+        {
+          "passed": true,
+          "error": null
+        },
+        {
+          "passed": true,
+          "error": null
+        },
+        {
+          "passed": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "is_prime",
+      "n": 5,
+      "c": 4,
+      "samples": [
+        {
+          "passed": true,
+          "error": null
+        },
+        {
+          "passed": false,
+          "error": "AssertionError"
+        },
+        {
+          "passed": true,
+          "error": null
+        },
+        {
+          "passed": true,
+          "error": null
+        },
+        {
+          "passed": true,
+          "error": null
+        }
+      ]
+    }
+  ]
+}

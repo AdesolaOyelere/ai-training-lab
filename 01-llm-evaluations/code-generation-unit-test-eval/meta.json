@@ -1,0 +1,8 @@
+{
+  "title": "Code Generation Unit-Test Eval",
+  "slug": "code-generation-unit-test-eval",
+  "category": "01-llm-evaluations",
+  "status": "done",
+  "skills": ["code-eval", "pass@k", "sandboxing", "statistics", "python"],
+  "summary": "pass@k evaluation of generated code against hidden unit tests, executed in a timeout- and resource-limited sandbox subprocess, scored with the unbiased Codex-paper estimator."
+}
