@@ -1,0 +1,35 @@
+{
+  "summary": {
+    "n_projects": 4,
+    "n_projects_passing": 3,
+    "n_projects_failing": 1,
+    "total_tests_passed": 4,
+    "total_tests_failed": 1
+  },
+  "items": [
+    {
+      "slug": "failing-project",
+      "passed": 1,
+      "failed": 1,
+      "exit_code": 1
+    },
+    {
+      "slug": "passing-project",
+      "passed": 2,
+      "failed": 0,
+      "exit_code": 0
+    },
+    {
+      "slug": "run-only-project",
+      "passed": 0,
+      "failed": 0,
+      "exit_code": 0
+    },
+    {
+      "slug": "tests-only-project",
+      "passed": 1,
+      "failed": 0,
+      "exit_code": 0
+    }
+  ]
+}

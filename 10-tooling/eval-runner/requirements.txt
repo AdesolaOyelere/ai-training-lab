@@ -1,0 +1,2 @@
+# Runner, CLI, and tests need only the standard library (subprocess, pathlib).
+# It shells out to pytest, which the repo's dev tooling already installs.

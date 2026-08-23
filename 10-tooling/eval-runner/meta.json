@@ -1,0 +1,8 @@
+{
+  "title": "Eval Runner",
+  "slug": "eval-runner",
+  "category": "10-tooling",
+  "status": "done",
+  "skills": ["cli-design", "test-orchestration", "subprocess", "python"],
+  "summary": "Discovers every project's tests and run.py in the repo, runs them, and summarizes pass/fail per project — a meta CLI, dependency-free, tested against synthetic fixture projects."
+}

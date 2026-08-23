@@ -85,6 +85,6 @@ python scripts/gen_index.py
 ```
 
 <!-- INDEX:SUMMARY:START -->
-**36** projects tracked · ✅ 36 done · 🔨 0 in progress · ⬜ 0 planned
+**37** projects tracked · ✅ 37 done · 🔨 0 in progress · ⬜ 0 planned
 <!-- INDEX:SUMMARY:END -->
 
