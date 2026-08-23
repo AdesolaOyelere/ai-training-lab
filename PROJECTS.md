@@ -50,6 +50,7 @@ The table below is generated from each project's `meta.json` (run
 | [Math Word Problems (Graded)](09-reasoning-datasets/math-word-problems-graded/) | `09-reasoning-datasets` | ✅ | A math word-problem dataset with a robust final-answer checker that normalizes numbers, treats equivalent fractions as equal, and matches text labels — then grades a whole set by type. |
 | [SQL Query Tasks, Result-Set Graded](09-reasoning-datasets/sql-query-tasks-graded/) | `09-reasoning-datasets` | ✅ | Grades NL->SQL by executing candidate and reference queries against an in-memory sqlite3 database and comparing result sets, not query text. |
 | [Eval Runner](10-tooling/eval-runner/) | `10-tooling` | ✅ | Discovers every project's tests and run.py in the repo, runs them, and summarizes pass/fail per project — a meta CLI, dependency-free, tested against synthetic fixture projects. |
+| [JSONL to CSV Converter](10-tooling/jsonl-to-csv-converter/) | `10-tooling` | ✅ | Robustly converts JSONL with varying schemas across rows to CSV (schema union, nested value serialization, proper escaping) and back, round-trip tested. |
 | [JSONL Validator](10-tooling/jsonl-validator/) | `10-tooling` | ✅ | A dependency-free CLI that lints JSONL datasets — valid JSON, required and typed fields, unique keys — and exits non-zero on problems so it fits CI. |
 | [Results to Markdown](10-tooling/results-to-markdown/) | `10-tooling` | ✅ | Renders a metrics JSON file into a clean Markdown report — key/value table for scalars, dotted keys for nested objects, and a column table for lists of records. |
 | [Token & Cost Counter](10-tooling/token-counter/) | `10-tooling` | ✅ | A CLI that estimates token counts with a transparent heuristic and computes exact API cost from a per-model price table, for budgeting text or sizing a JSONL dataset. |
@@ -175,6 +176,6 @@ The table below is generated from each project's `meta.json` (run
 - ✅ `results-to-markdown` — turn results.json into a report table
 - ⬜ `prompt-diff-viewer` — side-by-side prompt/version diff
 - ⬜ `dataset-stats-dashboard` — small TUI/GUI dataset explorer
-- ⬜ `jsonl-to-csv-converter` — robust format converter
+- ✅ `jsonl-to-csv-converter` — robust format converter
 - ⬜ `annotation-web-app` — small Flask app for labeling
 - ⬜ `markdown-report-generator` — assemble a report from metrics

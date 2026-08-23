@@ -1,0 +1,8 @@
+{
+  "title": "JSONL to CSV Converter",
+  "slug": "jsonl-to-csv-converter",
+  "category": "10-tooling",
+  "status": "done",
+  "skills": ["cli-design", "format-conversion", "csv", "python"],
+  "summary": "Robustly converts JSONL with varying schemas across rows to CSV (schema union, nested value serialization, proper escaping) and back, round-trip tested."
+}

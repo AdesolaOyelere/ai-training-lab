@@ -1,0 +1,6 @@
+{"id": 1, "name": "Ada Lovelace", "tags": ["math", "computing"], "active": true, "score": 98.5}
+{"id": 2, "name": "Alan Turing", "tags": ["computing", "cryptography"], "active": false, "score": 95}
+{"id": 3, "name": "Grace Hopper, USN", "notes": "Known for \"debugging\"\nand COBOL."}
+{"id": 4, "name": "Katherine Johnson", "meta": {"agency": "NASA", "year": 1953}, "score": 100}
+{"id": 5, "name": "Radia Perlman", "tags": [], "active": true}
+{"id": 6, "name": "Barbara Liskov", "extra_field_only_here": "unique"}

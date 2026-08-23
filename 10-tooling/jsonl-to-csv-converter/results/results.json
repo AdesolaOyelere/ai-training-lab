@@ -1,0 +1,125 @@
+{
+  "n_rows": 6,
+  "n_fields": 8,
+  "fieldnames": [
+    "id",
+    "name",
+    "tags",
+    "active",
+    "score",
+    "notes",
+    "meta",
+    "extra_field_only_here"
+  ],
+  "roundtrip_match_rate": 1.0,
+  "items": [
+    {
+      "original": {
+        "id": 1,
+        "name": "Ada Lovelace",
+        "tags": [
+          "math",
+          "computing"
+        ],
+        "active": true,
+        "score": 98.5
+      },
+      "roundtripped": {
+        "id": 1,
+        "name": "Ada Lovelace",
+        "tags": [
+          "math",
+          "computing"
+        ],
+        "active": true,
+        "score": 98.5
+      },
+      "matched": true
+    },
+    {
+      "original": {
+        "id": 2,
+        "name": "Alan Turing",
+        "tags": [
+          "computing",
+          "cryptography"
+        ],
+        "active": false,
+        "score": 95
+      },
+      "roundtripped": {
+        "id": 2,
+        "name": "Alan Turing",
+        "tags": [
+          "computing",
+          "cryptography"
+        ],
+        "active": false,
+        "score": 95
+      },
+      "matched": true
+    },
+    {
+      "original": {
+        "id": 3,
+        "name": "Grace Hopper, USN",
+        "notes": "Known for \"debugging\"\nand COBOL."
+      },
+      "roundtripped": {
+        "id": 3,
+        "name": "Grace Hopper, USN",
+        "notes": "Known for \"debugging\"\nand COBOL."
+      },
+      "matched": true
+    },
+    {
+      "original": {
+        "id": 4,
+        "name": "Katherine Johnson",
+        "meta": {
+          "agency": "NASA",
+          "year": 1953
+        },
+        "score": 100
+      },
+      "roundtripped": {
+        "id": 4,
+        "name": "Katherine Johnson",
+        "score": 100,
+        "meta": {
+          "agency": "NASA",
+          "year": 1953
+        }
+      },
+      "matched": true
+    },
+    {
+      "original": {
+        "id": 5,
+        "name": "Radia Perlman",
+        "tags": [],
+        "active": true
+      },
+      "roundtripped": {
+        "id": 5,
+        "name": "Radia Perlman",
+        "tags": [],
+        "active": true
+      },
+      "matched": true
+    },
+    {
+      "original": {
+        "id": 6,
+        "name": "Barbara Liskov",
+        "extra_field_only_here": "unique"
+      },
+      "roundtripped": {
+        "id": 6,
+        "name": "Barbara Liskov",
+        "extra_field_only_here": "unique"
+      },
+      "matched": true
+    }
+  ]
+}
