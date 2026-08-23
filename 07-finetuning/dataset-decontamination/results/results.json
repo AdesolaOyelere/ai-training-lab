@@ -1,0 +1,85 @@
+{
+  "n_train": 10,
+  "n_contaminated": 4,
+  "contamination_rate": 0.4,
+  "contaminated_ids": [
+    "train-1",
+    "train-3",
+    "train-6",
+    "train-7"
+  ],
+  "n_shingle": 6,
+  "threshold": 0.5,
+  "items": [
+    {
+      "id": "train-1",
+      "contaminated": true,
+      "overlap_score": 1.0,
+      "matched_eval_ids": [
+        "eval-1"
+      ]
+    },
+    {
+      "id": "train-2",
+      "contaminated": false,
+      "overlap_score": 0.4,
+      "matched_eval_ids": [
+        "eval-2"
+      ]
+    },
+    {
+      "id": "train-3",
+      "contaminated": true,
+      "overlap_score": 0.8,
+      "matched_eval_ids": [
+        "eval-3"
+      ]
+    },
+    {
+      "id": "train-4",
+      "contaminated": false,
+      "overlap_score": 0.0,
+      "matched_eval_ids": []
+    },
+    {
+      "id": "train-5",
+      "contaminated": false,
+      "overlap_score": 0.0,
+      "matched_eval_ids": []
+    },
+    {
+      "id": "train-6",
+      "contaminated": true,
+      "overlap_score": 1.0,
+      "matched_eval_ids": [
+        "eval-4"
+      ]
+    },
+    {
+      "id": "train-7",
+      "contaminated": true,
+      "overlap_score": 0.5,
+      "matched_eval_ids": [
+        "eval-1"
+      ]
+    },
+    {
+      "id": "train-8",
+      "contaminated": false,
+      "overlap_score": 0.0,
+      "matched_eval_ids": []
+    },
+    {
+      "id": "train-9",
+      "contaminated": false,
+      "overlap_score": 0.0,
+      "matched_eval_ids": []
+    },
+    {
+      "id": "train-10",
+      "contaminated": false,
+      "overlap_score": 0.0,
+      "matched_eval_ids": []
+    }
+  ]
+}

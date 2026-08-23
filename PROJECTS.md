@@ -32,6 +32,7 @@ The table below is generated from each project's `meta.json` (run
 | [ReAct Agent (Mini)](06-agentic-tasks/react-agent-mini/) | `06-agentic-tasks` | ✅ | A minimal ReAct loop (thought -> action -> observation -> answer) over safe mock tools, with a pluggable policy, full trace recording, and step/tool guards. |
 | [Tool-Calling Eval Harness](06-agentic-tasks/tool-calling-eval-harness/) | `06-agentic-tasks` | ✅ | Scores an agent's tool calls on schema validity, tool selection, and argument correctness against a tool catalog and expected calls, rolled up into tracked rates. |
 | [Chat Format Converter](07-finetuning/chat-format-converter/) | `07-finetuning` | ✅ | Converts SFT chat data between ShareGPT, OpenAI messages, and prompt/response formats via a single normalized representation, with validation and clear errors. |
+| [Dataset Decontamination](07-finetuning/dataset-decontamination/) | `07-finetuning` | ✅ | Detects training examples that leak eval-benchmark content via n-gram shingle overlap; an inverted-index scan replaces a naive pairwise one, with the ~935x speedup measured, not assumed. |
 | [SFT Data Prep](07-finetuning/sft-data-prep/) | `07-finetuning` | ✅ | Cleans raw prompt/response data into ready-to-train SFT messages format — whitespace, empties, placeholders, length bounds, dedup — with a per-stage drop report. |
 | [Stratified Leakage-Safe Split](07-finetuning/train-val-split-stratified/) | `07-finetuning` | ✅ | Splits a labeled dataset into train/val/test that preserves class balance and prevents leakage by keeping duplicate texts in the same split — deterministic given a seed. |
 | [Annotation Edge-Case Catalog](08-annotation-guidelines/edge-case-catalog/) | `08-annotation-guidelines` | ✅ | An edge-case handbook for sentiment annotation (negation, mixed, sarcasm, comparison, rhetorical, conditional) plus a detector that flags which tricky rule applies, kept in sync with the doc via gold routing. |
@@ -130,7 +131,7 @@ The table below is generated from each project's `meta.json` (run
 - ⬜ `eval-before-after-harness` — compare a model pre/post tuning
 - ✅ `chat-format-converter` — ShareGPT / messages / JSONL converters
 - ⬜ `lora-config-explainer` — annotated LoRA config walkthrough
-- ⬜ `dataset-decontamination` — remove eval leakage from train data
+- ✅ `dataset-decontamination` — remove eval leakage from train data
 - ✅ `train-val-split-stratified` — stratified, leakage-safe splits
 - ⬜ `loss-curve-reader` — parse and summarize training logs
 

@@ -1,0 +1,8 @@
+{
+  "n_train": 1500,
+  "n_eval": 200,
+  "naive_seconds": 12.5025,
+  "indexed_seconds": 0.0134,
+  "speedup_x": 934.9,
+  "results_match": true
+}
