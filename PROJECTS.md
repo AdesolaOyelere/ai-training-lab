@@ -40,6 +40,7 @@ The table below is generated from each project's `meta.json` (run
 | [Dataset Decontamination](07-finetuning/dataset-decontamination/) | `07-finetuning` | ✅ | Detects training examples that leak eval-benchmark content via n-gram shingle overlap; an inverted-index scan replaces a naive pairwise one, with the ~935x speedup measured, not assumed. |
 | [SFT Data Prep](07-finetuning/sft-data-prep/) | `07-finetuning` | ✅ | Cleans raw prompt/response data into ready-to-train SFT messages format — whitespace, empties, placeholders, length bounds, dedup — with a per-stage drop report. |
 | [Stratified Leakage-Safe Split](07-finetuning/train-val-split-stratified/) | `07-finetuning` | ✅ | Splits a labeled dataset into train/val/test that preserves class balance and prevents leakage by keeping duplicate texts in the same split — deterministic given a seed. |
+| [Disagreement Resolution Guide](08-annotation-guidelines/disagreement-resolution-guide/) | `08-annotation-guidelines` | ✅ | An adjudication protocol for 3-annotator label disagreement on an ordinal scale — majority vote, a near-miss vs true-disagreement distinction, and escalation for 3-way splits. |
 | [Annotation Edge-Case Catalog](08-annotation-guidelines/edge-case-catalog/) | `08-annotation-guidelines` | ✅ | An edge-case handbook for sentiment annotation (negation, mixed, sarcasm, comparison, rhetorical, conditional) plus a detector that flags which tricky rule applies, kept in sync with the doc via gold routing. |
 | [Summary Quality Rubric](08-annotation-guidelines/summary-quality-rubric/) | `08-annotation-guidelines` | ✅ | An annotation handbook for rating summary quality (coverage, faithfulness, conciseness, fluency) with a faithfulness gate, plus executable rubric code that reproduces every gold calibration label. |
 | [Constraint Satisfaction Puzzles](09-reasoning-datasets/constraint-satisfaction-puzzles/) | `09-reasoning-datasets` | ✅ | A general backtracking CSP solver (variables, domains, constraints) applied to 4x4 Latin-square puzzles, with a solution self-check independent of the solver's own pruning logic. |
@@ -149,7 +150,7 @@ The table below is generated from each project's `meta.json` (run
 - ⬜ `calibration-example-set` — gold examples with reasoning
 - ⬜ `qa-spotcheck-protocol` — quality-control sampling protocol
 - ⬜ `labeling-schema-design` — design a label schema from scratch
-- ⬜ `disagreement-resolution-guide` — adjudicating annotator disputes
+- ✅ `disagreement-resolution-guide` — adjudicating annotator disputes
 - ⬜ `rubric-to-checklist-converter` — turn a rubric into a checklist tool
 - ⬜ `annotation-throughput-tracker` — track speed vs quality
 

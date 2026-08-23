@@ -1,0 +1,8 @@
+{
+  "title": "Disagreement Resolution Guide",
+  "slug": "disagreement-resolution-guide",
+  "category": "08-annotation-guidelines",
+  "status": "done",
+  "skills": ["annotation-guidelines", "adjudication", "ordinal-labels", "python"],
+  "summary": "An adjudication protocol for 3-annotator label disagreement on an ordinal scale — majority vote, a near-miss vs true-disagreement distinction, and escalation for 3-way splits."
+}

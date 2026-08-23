@@ -1,0 +1,158 @@
+[
+  {
+    "id": "unanimous-positive",
+    "text": "Absolutely loved it!",
+    "labels": [
+      "positive",
+      "positive",
+      "positive"
+    ],
+    "expect_final_label": "positive",
+    "expect_agreement": "unanimous",
+    "expect_disagreement_type": "none",
+    "expect_needs_review": false
+  },
+  {
+    "id": "unanimous-neutral",
+    "text": "It was fine, nothing special.",
+    "labels": [
+      "neutral",
+      "neutral",
+      "neutral"
+    ],
+    "expect_final_label": "neutral",
+    "expect_agreement": "unanimous",
+    "expect_disagreement_type": "none",
+    "expect_needs_review": false
+  },
+  {
+    "id": "unanimous-negative",
+    "text": "Terrible service, would not recommend.",
+    "labels": [
+      "negative",
+      "negative",
+      "negative"
+    ],
+    "expect_final_label": "negative",
+    "expect_agreement": "unanimous",
+    "expect_disagreement_type": "none",
+    "expect_needs_review": false
+  },
+  {
+    "id": "near-miss-positive-neutral",
+    "text": "Great product but a bit pricey.",
+    "labels": [
+      "positive",
+      "positive",
+      "neutral"
+    ],
+    "expect_final_label": "positive",
+    "expect_agreement": "majority",
+    "expect_disagreement_type": "near_miss",
+    "expect_needs_review": false
+  },
+  {
+    "id": "near-miss-neutral-negative",
+    "text": "It was okay, could be better.",
+    "labels": [
+      "neutral",
+      "neutral",
+      "negative"
+    ],
+    "expect_final_label": "neutral",
+    "expect_agreement": "majority",
+    "expect_disagreement_type": "near_miss",
+    "expect_needs_review": false
+  },
+  {
+    "id": "near-miss-neutral-positive",
+    "text": "I guess it works most of the time.",
+    "labels": [
+      "neutral",
+      "neutral",
+      "positive"
+    ],
+    "expect_final_label": "neutral",
+    "expect_agreement": "majority",
+    "expect_disagreement_type": "near_miss",
+    "expect_needs_review": false
+  },
+  {
+    "id": "true-disagreement-positive-negative",
+    "text": "Best purchase ever, life-changing!",
+    "labels": [
+      "positive",
+      "positive",
+      "negative"
+    ],
+    "expect_final_label": "positive",
+    "expect_agreement": "majority",
+    "expect_disagreement_type": "true_disagreement",
+    "expect_needs_review": true
+  },
+  {
+    "id": "true-disagreement-negative-positive",
+    "text": "This is the worst thing I've ever bought.",
+    "labels": [
+      "negative",
+      "negative",
+      "positive"
+    ],
+    "expect_final_label": "negative",
+    "expect_agreement": "majority",
+    "expect_disagreement_type": "true_disagreement",
+    "expect_needs_review": true
+  },
+  {
+    "id": "three-way-split",
+    "text": "Meh, whatever.",
+    "labels": [
+      "negative",
+      "neutral",
+      "positive"
+    ],
+    "expect_final_label": null,
+    "expect_agreement": "split",
+    "expect_disagreement_type": "true_disagreement",
+    "expect_needs_review": true
+  },
+  {
+    "id": "near-miss-positive-neutral-2",
+    "text": "Pretty good overall.",
+    "labels": [
+      "positive",
+      "neutral",
+      "positive"
+    ],
+    "expect_final_label": "positive",
+    "expect_agreement": "majority",
+    "expect_disagreement_type": "near_miss",
+    "expect_needs_review": false
+  },
+  {
+    "id": "near-miss-negative-neutral-2",
+    "text": "Not what I expected, kind of disappointing.",
+    "labels": [
+      "negative",
+      "neutral",
+      "negative"
+    ],
+    "expect_final_label": "negative",
+    "expect_agreement": "majority",
+    "expect_disagreement_type": "near_miss",
+    "expect_needs_review": false
+  },
+  {
+    "id": "true-disagreement-sarcasm",
+    "text": "Sarcastic much? 'Oh great, another delay.'",
+    "labels": [
+      "positive",
+      "negative",
+      "negative"
+    ],
+    "expect_final_label": "negative",
+    "expect_agreement": "majority",
+    "expect_disagreement_type": "true_disagreement",
+    "expect_needs_review": true
+  }
+]

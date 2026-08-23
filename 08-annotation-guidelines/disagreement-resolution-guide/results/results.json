@@ -1,0 +1,163 @@
+{
+  "n_examples": 12,
+  "gold_match_rate": 1.0,
+  "n_needs_review": 4,
+  "items": [
+    {
+      "id": "unanimous-positive",
+      "labels": [
+        "positive",
+        "positive",
+        "positive"
+      ],
+      "final_label": "positive",
+      "agreement": "unanimous",
+      "disagreement_type": "none",
+      "needs_review": false,
+      "matched": true
+    },
+    {
+      "id": "unanimous-neutral",
+      "labels": [
+        "neutral",
+        "neutral",
+        "neutral"
+      ],
+      "final_label": "neutral",
+      "agreement": "unanimous",
+      "disagreement_type": "none",
+      "needs_review": false,
+      "matched": true
+    },
+    {
+      "id": "unanimous-negative",
+      "labels": [
+        "negative",
+        "negative",
+        "negative"
+      ],
+      "final_label": "negative",
+      "agreement": "unanimous",
+      "disagreement_type": "none",
+      "needs_review": false,
+      "matched": true
+    },
+    {
+      "id": "near-miss-positive-neutral",
+      "labels": [
+        "positive",
+        "positive",
+        "neutral"
+      ],
+      "final_label": "positive",
+      "agreement": "majority",
+      "disagreement_type": "near_miss",
+      "needs_review": false,
+      "matched": true
+    },
+    {
+      "id": "near-miss-neutral-negative",
+      "labels": [
+        "neutral",
+        "neutral",
+        "negative"
+      ],
+      "final_label": "neutral",
+      "agreement": "majority",
+      "disagreement_type": "near_miss",
+      "needs_review": false,
+      "matched": true
+    },
+    {
+      "id": "near-miss-neutral-positive",
+      "labels": [
+        "neutral",
+        "neutral",
+        "positive"
+      ],
+      "final_label": "neutral",
+      "agreement": "majority",
+      "disagreement_type": "near_miss",
+      "needs_review": false,
+      "matched": true
+    },
+    {
+      "id": "true-disagreement-positive-negative",
+      "labels": [
+        "positive",
+        "positive",
+        "negative"
+      ],
+      "final_label": "positive",
+      "agreement": "majority",
+      "disagreement_type": "true_disagreement",
+      "needs_review": true,
+      "matched": true
+    },
+    {
+      "id": "true-disagreement-negative-positive",
+      "labels": [
+        "negative",
+        "negative",
+        "positive"
+      ],
+      "final_label": "negative",
+      "agreement": "majority",
+      "disagreement_type": "true_disagreement",
+      "needs_review": true,
+      "matched": true
+    },
+    {
+      "id": "three-way-split",
+      "labels": [
+        "negative",
+        "neutral",
+        "positive"
+      ],
+      "final_label": null,
+      "agreement": "split",
+      "disagreement_type": "true_disagreement",
+      "needs_review": true,
+      "matched": true
+    },
+    {
+      "id": "near-miss-positive-neutral-2",
+      "labels": [
+        "positive",
+        "neutral",
+        "positive"
+      ],
+      "final_label": "positive",
+      "agreement": "majority",
+      "disagreement_type": "near_miss",
+      "needs_review": false,
+      "matched": true
+    },
+    {
+      "id": "near-miss-negative-neutral-2",
+      "labels": [
+        "negative",
+        "neutral",
+        "negative"
+      ],
+      "final_label": "negative",
+      "agreement": "majority",
+      "disagreement_type": "near_miss",
+      "needs_review": false,
+      "matched": true
+    },
+    {
+      "id": "true-disagreement-sarcasm",
+      "labels": [
+        "positive",
+        "negative",
+        "negative"
+      ],
+      "final_label": "negative",
+      "agreement": "majority",
+      "disagreement_type": "true_disagreement",
+      "needs_review": true,
+      "matched": true
+    }
+  ]
+}
