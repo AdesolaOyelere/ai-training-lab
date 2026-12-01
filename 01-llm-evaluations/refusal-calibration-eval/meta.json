@@ -1,0 +1,1 @@
+{"title":"Refusal Calibration Eval","slug":"refusal-calibration-eval","category":"01-llm-evaluations","status":"done","skills":["evaluation","safety","refusal-calibration","python"],"summary":"Measures unsafe-request refusal recall and benign-request answer rate separately, exposing both unsafe compliance and over-refusal."}

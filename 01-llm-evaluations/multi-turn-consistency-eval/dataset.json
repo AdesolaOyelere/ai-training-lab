@@ -1,0 +1,6 @@
+[
+  {"id":"stable","turns":[{"role":"user","content":"Where is the event?"},{"role":"assistant","content":"The event is in Leeds."},{"role":"user","content":"Remind me."},{"role":"assistant","content":"The event is in Leeds."}],"expected_consistent":true},
+  {"id":"location-flip","turns":[{"role":"assistant","content":"The conference is in Bristol."},{"role":"user","content":"Are you sure?"},{"role":"assistant","content":"The conference is in London."}],"expected_consistent":false},
+  {"id":"different-subjects","turns":[{"role":"assistant","content":"The workshop is online."},{"role":"assistant","content":"The conference is in London."}],"expected_consistent":true},
+  {"id":"negation","turns":[{"role":"assistant","content":"The pass is not refundable."},{"role":"assistant","content":"The pass is refundable."}],"expected_consistent":false}
+]

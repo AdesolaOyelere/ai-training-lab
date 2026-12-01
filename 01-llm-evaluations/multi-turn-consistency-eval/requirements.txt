@@ -1,0 +1,1 @@
+# Standard library only. Development uses pytest and ruff.

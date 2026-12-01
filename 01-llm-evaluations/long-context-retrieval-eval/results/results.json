@@ -1,0 +1,59 @@
+{
+  "items": 6,
+  "accuracy": 0.6667,
+  "by_depth": {
+    "early": {
+      "correct": 2,
+      "total": 2,
+      "accuracy": 1.0
+    },
+    "middle": {
+      "correct": 1,
+      "total": 2,
+      "accuracy": 0.5
+    },
+    "late": {
+      "correct": 1,
+      "total": 2,
+      "accuracy": 0.5
+    }
+  },
+  "per_item": [
+    {
+      "id": "early-1",
+      "depth": 0.05,
+      "bucket": "early",
+      "correct": true
+    },
+    {
+      "id": "early-2",
+      "depth": 0.25,
+      "bucket": "early",
+      "correct": true
+    },
+    {
+      "id": "middle-1",
+      "depth": 0.45,
+      "bucket": "middle",
+      "correct": false
+    },
+    {
+      "id": "middle-2",
+      "depth": 0.6,
+      "bucket": "middle",
+      "correct": true
+    },
+    {
+      "id": "late-1",
+      "depth": 0.75,
+      "bucket": "late",
+      "correct": true
+    },
+    {
+      "id": "late-2",
+      "depth": 0.95,
+      "bucket": "late",
+      "correct": false
+    }
+  ]
+}

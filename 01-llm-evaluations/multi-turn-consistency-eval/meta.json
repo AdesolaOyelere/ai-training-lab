@@ -1,0 +1,1 @@
+{"title":"Multi-turn Consistency Eval","slug":"multi-turn-consistency-eval","category":"01-llm-evaluations","status":"done","skills":["evaluation","dialogue","consistency","python"],"summary":"Extracts simple facts from assistant turns and detects later value or negation contradictions with turn-level traces."}

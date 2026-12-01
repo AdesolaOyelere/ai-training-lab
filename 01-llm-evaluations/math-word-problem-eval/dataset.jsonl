@@ -1,0 +1,4 @@
+{"id":"correct","problem":"A box has 12 red and 8 blue balls. How many total?","expected_answer":"20","response":"12 + 8 = 20\nAnswer: 20"}
+{"id":"bad-final","problem":"Three bags hold 6 apples each. How many apples?","expected_answer":"18","response":"3 * 6 = 18\nAnswer: 16"}
+{"id":"bad-step-good-final","problem":"A £30 item is discounted by £5. What is the price?","expected_answer":"25","response":"30 - 5 = 24\nAnswer: 25"}
+{"id":"fraction","problem":"Half of 3 is what number?","expected_answer":"3/2","response":"3 / 2 = 1.5\nFinal answer: 1.5"}

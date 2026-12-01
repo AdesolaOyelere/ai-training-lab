@@ -1,0 +1,1 @@
+{"title":"RAG Answer Grounding Eval","slug":"rag-answer-grounding-eval","category":"01-llm-evaluations","status":"done","skills":["evaluation","rag","citations","python"],"summary":"Checks whether RAG answers cite existing retrieved chunks and whether cited evidence lexically supports the answer, with auditable failure reasons."}

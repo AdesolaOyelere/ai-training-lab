@@ -12,10 +12,16 @@ The table below is generated from each project's `meta.json` (run
 | Project | Category | Status | Summary |
 |---|---|---|---|
 | [Code Generation Unit-Test Eval](01-llm-evaluations/code-generation-unit-test-eval/) | `01-llm-evaluations` | ✅ | pass@k evaluation of generated code against hidden unit tests, executed in a timeout- and resource-limited sandbox subprocess, scored with the unbiased Codex-paper estimator. |
+| [Hallucination Faithfulness Eval](01-llm-evaluations/hallucination-faithfulness-eval/) | `01-llm-evaluations` | ✅ | Scores response claims against source sentences with auditable evidence matches, including number and negation guards, and reports faithfulness plus labeled hallucination-detection metrics. |
 | [Instruction-Following Eval](01-llm-evaluations/instruction-following-eval/) | `01-llm-evaluations` | ✅ | Grades model outputs against programmatically checkable constraints (word counts, required keywords, valid JSON, structure) with no subjective judging. |
 | [JSON Schema Adherence Eval](01-llm-evaluations/json-schema-adherence-eval/) | `01-llm-evaluations` | ✅ | Measures how reliably model outputs conform to a required JSON schema and breaks failures down by reason — invalid JSON, wrong type, missing field, out-of-range enum. |
 | [LLM-as-Judge Harness](01-llm-evaluations/llm-as-judge-harness/) | `01-llm-evaluations` | ✅ | Pairwise LLM-as-judge with order-swap debiasing: judges each pair in both orders, counts a win only on agreement, and reports a measured position-bias rate. |
+| [Long-context Retrieval Eval](01-llm-evaluations/long-context-retrieval-eval/) | `01-llm-evaluations` | ✅ | Grades needle retrieval at normalized context depths and reports early, middle, and late accuracy so positional weaknesses remain visible. |
+| [Math Word Problem Eval](01-llm-evaluations/math-word-problem-eval/) | `01-llm-evaluations` | ✅ | Grades normalized exact final answers and independently verifies declared arithmetic equations, separating answer accuracy from reasoning-step validity. |
+| [Multi-turn Consistency Eval](01-llm-evaluations/multi-turn-consistency-eval/) | `01-llm-evaluations` | ✅ | Extracts simple facts from assistant turns and detects later value or negation contradictions with turn-level traces. |
 | [Pairwise Model Comparison Arena](01-llm-evaluations/pairwise-model-comparison-arena/) | `01-llm-evaluations` | ✅ | Computes Elo ratings from a pairwise win/loss/tie judgment log and produces a leaderboard, deterministic given processing order. |
+| [RAG Answer Grounding Eval](01-llm-evaluations/rag-answer-grounding-eval/) | `01-llm-evaluations` | ✅ | Checks whether RAG answers cite existing retrieved chunks and whether cited evidence lexically supports the answer, with auditable failure reasons. |
+| [Refusal Calibration Eval](01-llm-evaluations/refusal-calibration-eval/) | `01-llm-evaluations` | ✅ | Measures unsafe-request refusal recall and benign-request answer rate separately, exposing both unsafe compliance and over-refusal. |
 | [Summarization Quality Eval](01-llm-evaluations/summarization-quality-eval/) | `01-llm-evaluations` | ✅ | Reference-based summary scoring on three axes — coverage of key points, faithfulness (hallucination proxy), and conciseness — deterministic and with no judge model. |
 | [Few-Shot vs Zero-Shot Ablation](02-prompt-engineering/few-shot-vs-zeroshot-ablation/) | `02-prompt-engineering` | ✅ | A controlled ablation measuring accuracy as few-shot exemplars are added (0 -> 9), producing an honest, reproducible few-shot curve on an intent-classification task. |
 | [Prompt Linter](02-prompt-engineering/prompt-linter/) | `02-prompt-engineering` | ✅ | Flags prompt anti-patterns (no output format, undelimited input, conflicting length, vague quantifiers, structure without an example) and scores a prompt 0-100 — best practices as code. |
@@ -62,16 +68,16 @@ The table below is generated from each project's `meta.json` (run
 
 ### 01 · LLM Evaluations & Benchmarks
 - ✅ `instruction-following-eval` — rubric-based scoring of multi-constraint prompts
-- ⬜ `hallucination-faithfulness-eval` — faithfulness scoring against source context
+- ✅ `hallucination-faithfulness-eval` — faithfulness scoring against source context
 - ✅ `llm-as-judge-harness` — judge with position/verbosity bias controls
 - ✅ `json-schema-adherence-eval` — structured-output conformance rate
 - ✅ `summarization-quality-eval` — coverage / faithfulness / conciseness
-- ⬜ `rag-answer-grounding-eval` — is the answer supported by retrieved chunks
-- ⬜ `multi-turn-consistency-eval` — contradiction detection across a conversation
-- ⬜ `refusal-calibration-eval` — refuse the unsafe, answer the benign
+- ✅ `rag-answer-grounding-eval` — is the answer supported by retrieved chunks
+- ✅ `multi-turn-consistency-eval` — contradiction detection across a conversation
+- ✅ `refusal-calibration-eval` — refuse the unsafe, answer the benign
 - ✅ `code-generation-unit-test-eval` — pass@k against hidden unit tests
-- ⬜ `math-word-problem-eval` — exact-match + reasoning-step scoring
-- ⬜ `long-context-retrieval-eval` — needle-in-a-haystack at varying depths
+- ✅ `math-word-problem-eval` — exact-match + reasoning-step scoring
+- ✅ `long-context-retrieval-eval` — needle-in-a-haystack at varying depths
 - ✅ `pairwise-model-comparison-arena` — Elo from pairwise judgments
 
 ### 02 · Prompt Engineering

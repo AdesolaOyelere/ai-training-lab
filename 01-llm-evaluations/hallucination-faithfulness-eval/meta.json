@@ -1,0 +1,8 @@
+{
+  "title": "Hallucination Faithfulness Eval",
+  "slug": "hallucination-faithfulness-eval",
+  "category": "01-llm-evaluations",
+  "status": "done",
+  "skills": ["evaluation", "faithfulness", "hallucination-detection", "python"],
+  "summary": "Scores response claims against source sentences with auditable evidence matches, including number and negation guards, and reports faithfulness plus labeled hallucination-detection metrics."
+}

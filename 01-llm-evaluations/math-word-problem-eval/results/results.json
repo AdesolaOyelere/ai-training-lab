@@ -1,0 +1,49 @@
+{
+  "items": 4,
+  "final_answer_accuracy": 0.75,
+  "fully_correct_rate": 0.5,
+  "per_item": [
+    {
+      "id": "correct",
+      "final_answer": "20",
+      "final_correct": true,
+      "steps_checked": 1,
+      "steps_correct": 1,
+      "step_accuracy": 1.0,
+      "invalid_step_lines": [],
+      "fully_correct": true
+    },
+    {
+      "id": "bad-final",
+      "final_answer": "16",
+      "final_correct": false,
+      "steps_checked": 1,
+      "steps_correct": 1,
+      "step_accuracy": 1.0,
+      "invalid_step_lines": [],
+      "fully_correct": false
+    },
+    {
+      "id": "bad-step-good-final",
+      "final_answer": "25",
+      "final_correct": true,
+      "steps_checked": 1,
+      "steps_correct": 0,
+      "step_accuracy": 0.0,
+      "invalid_step_lines": [
+        1
+      ],
+      "fully_correct": false
+    },
+    {
+      "id": "fraction",
+      "final_answer": "1.5",
+      "final_correct": true,
+      "steps_checked": 1,
+      "steps_correct": 1,
+      "step_accuracy": 1.0,
+      "invalid_step_lines": [],
+      "fully_correct": true
+    }
+  ]
+}

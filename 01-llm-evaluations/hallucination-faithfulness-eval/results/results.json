@@ -1,0 +1,129 @@
+{
+  "items": 4,
+  "claims": 11,
+  "faithfulness": 0.7273,
+  "hallucination_rate": 0.2727,
+  "labeled_claims": 11,
+  "hallucination_precision": 1.0,
+  "hallucination_recall": 0.75,
+  "hallucination_f1": 0.8571,
+  "per_item": [
+    {
+      "id": "mars",
+      "claim_count": 2,
+      "supported_claims": 1,
+      "unsupported_claims": 1,
+      "faithfulness": 0.5,
+      "hallucination_rate": 0.5,
+      "claims": [
+        {
+          "claim": "Mars is the fourth planet from the Sun.",
+          "supported": true,
+          "reason": "supported",
+          "coverage": 1.0,
+          "evidence": "Mars is the fourth planet from the Sun."
+        },
+        {
+          "claim": "Mars has three moons.",
+          "supported": false,
+          "reason": "insufficient_overlap",
+          "coverage": 0.3333,
+          "evidence": "Mars is the fourth planet from the Sun."
+        }
+      ]
+    },
+    {
+      "id": "launch",
+      "claim_count": 3,
+      "supported_claims": 2,
+      "unsupported_claims": 1,
+      "faithfulness": 0.6667,
+      "hallucination_rate": 0.3333,
+      "claims": [
+        {
+          "claim": "The Aurora mission launched on 8 May 2025.",
+          "supported": true,
+          "reason": "supported",
+          "coverage": 1.0,
+          "evidence": "The Aurora mission launched on 8 May 2025."
+        },
+        {
+          "claim": "It carried four research instruments.",
+          "supported": true,
+          "reason": "supported",
+          "coverage": 1.0,
+          "evidence": "The mission carried four research instruments."
+        },
+        {
+          "claim": "The mission carried a crew.",
+          "supported": false,
+          "reason": "insufficient_overlap",
+          "coverage": 0.6667,
+          "evidence": "The mission carried four research instruments."
+        }
+      ]
+    },
+    {
+      "id": "library",
+      "claim_count": 3,
+      "supported_claims": 3,
+      "unsupported_claims": 0,
+      "faithfulness": 1.0,
+      "hallucination_rate": 0.0,
+      "claims": [
+        {
+          "claim": "The West Library opens at 9 a.m. on weekdays.",
+          "supported": true,
+          "reason": "supported",
+          "coverage": 1.0,
+          "evidence": "The West Library opens at 9 a.m. on weekdays."
+        },
+        {
+          "claim": "Members may borrow up to six books.",
+          "supported": true,
+          "reason": "supported",
+          "coverage": 1.0,
+          "evidence": "Members may borrow up to six books."
+        },
+        {
+          "claim": "The library is closed on Sundays.",
+          "supported": true,
+          "reason": "supported",
+          "coverage": 1.0,
+          "evidence": "The library is closed on Sundays."
+        }
+      ]
+    },
+    {
+      "id": "survey",
+      "claim_count": 3,
+      "supported_claims": 2,
+      "unsupported_claims": 1,
+      "faithfulness": 0.6667,
+      "hallucination_rate": 0.3333,
+      "claims": [
+        {
+          "claim": "The survey included 240 participants.",
+          "supported": true,
+          "reason": "supported",
+          "coverage": 1.0,
+          "evidence": "The survey included 240 participants."
+        },
+        {
+          "claim": "Sixty percent preferred coffee.",
+          "supported": true,
+          "reason": "supported",
+          "coverage": 0.75,
+          "evidence": "Sixty percent preferred tea."
+        },
+        {
+          "claim": "The study was conducted in London.",
+          "supported": false,
+          "reason": "insufficient_overlap",
+          "coverage": 0.6667,
+          "evidence": "The study was conducted in Bristol."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "items": 4,
+  "accuracy": 1.0,
+  "per_item": [
+    {
+      "id": "stable",
+      "assistant_facts": 2,
+      "contradictions": [],
+      "consistent": true,
+      "consistency_rate": 1.0
+    },
+    {
+      "id": "location-flip",
+      "assistant_facts": 2,
+      "contradictions": [
+        {
+          "turn": 2,
+          "subject": "the conference",
+          "prior_turn": 0,
+          "prior": "in bristol",
+          "current": "in london"
+        }
+      ],
+      "consistent": false,
+      "consistency_rate": 0.5
+    },
+    {
+      "id": "different-subjects",
+      "assistant_facts": 2,
+      "contradictions": [],
+      "consistent": true,
+      "consistency_rate": 1.0
+    },
+    {
+      "id": "negation",
+      "assistant_facts": 2,
+      "contradictions": [
+        {
+          "turn": 1,
+          "subject": "the pass",
+          "prior_turn": 0,
+          "prior": "not refundable",
+          "current": "refundable"
+        }
+      ],
+      "consistent": false,
+      "consistency_rate": 0.5
+    }
+  ]
+}

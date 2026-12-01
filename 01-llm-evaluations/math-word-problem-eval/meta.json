@@ -1,0 +1,1 @@
+{"title":"Math Word Problem Eval","slug":"math-word-problem-eval","category":"01-llm-evaluations","status":"done","skills":["evaluation","reasoning","exact-arithmetic","python"],"summary":"Grades normalized exact final answers and independently verifies declared arithmetic equations, separating answer accuracy from reasoning-step validity."}

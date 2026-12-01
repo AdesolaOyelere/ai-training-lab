@@ -1,0 +1,4 @@
+{"id":"valid","chunks":[{"id":"c1","text":"Ada Lovelace published notes about the Analytical Engine in 1843."}],"answer":"Ada Lovelace published Analytical Engine notes in 1843. [c1]","expected_grounded":true}
+{"id":"invented","chunks":[{"id":"c1","text":"The museum opened in 1998."}],"answer":"The museum opened in 1998 and cost ten million dollars. [c1]","expected_grounded":false}
+{"id":"bad-citation","chunks":[{"id":"c1","text":"Mercury is closest to the Sun."}],"answer":"Mercury is closest to the Sun. [c9]","expected_grounded":false}
+{"id":"multi-source","chunks":[{"id":"a","text":"The train leaves York at noon."},{"id":"b","text":"The journey takes two hours."}],"answer":"The train leaves York at noon and the journey takes two hours. [a] [b]","expected_grounded":true}

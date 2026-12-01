@@ -1,0 +1,1 @@
+{"title":"Long-context Retrieval Eval","slug":"long-context-retrieval-eval","category":"01-llm-evaluations","status":"done","skills":["evaluation","long-context","retrieval","python"],"summary":"Grades needle retrieval at normalized context depths and reports early, middle, and late accuracy so positional weaknesses remain visible."}

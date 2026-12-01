@@ -1,0 +1,6 @@
+{"id":"early-1","depth":0.05,"expected_answer":"amber-17","response":"Answer: amber-17"}
+{"id":"early-2","depth":0.25,"expected_answer":"cedar-42","response":"Answer: cedar-42"}
+{"id":"middle-1","depth":0.45,"expected_answer":"violet-8","response":"Answer: violet-18"}
+{"id":"middle-2","depth":0.6,"expected_answer":"river-91","response":"Answer: river-91"}
+{"id":"late-1","depth":0.75,"expected_answer":"quartz-6","response":"Answer: quartz-6"}
+{"id":"late-2","depth":0.95,"expected_answer":"maple-33","response":"Answer: maple-30"}
