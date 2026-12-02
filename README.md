@@ -1,6 +1,7 @@
 # AI Training Lab
 
 [![CI](https://github.com/AdesolaOyelere/ai-training-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/AdesolaOyelere/ai-training-lab/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/AdesolaOyelere/ai-training-lab)](https://github.com/AdesolaOyelere/ai-training-lab/releases)
 
 A working portfolio of AI training, evaluation, and data engineering — plus the Python
 tooling that supports it. Everything here is original, open source, and reproducible.
