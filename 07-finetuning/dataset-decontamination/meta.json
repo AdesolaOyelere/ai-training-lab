@@ -3,6 +3,7 @@
   "slug": "dataset-decontamination",
   "category": "07-finetuning",
   "status": "done",
+  "maturity": "production-oriented",
   "skills": ["data-engineering", "n-gram-overlap", "algorithmic-complexity", "python"],
   "summary": "Detects training examples that leak eval-benchmark content via n-gram shingle overlap; an inverted-index scan replaces a naive pairwise one, with the ~935x speedup measured, not assumed."
 }

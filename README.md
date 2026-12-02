@@ -31,6 +31,19 @@ guidelines, and the CLIs and small apps that keep that work clean.
 
 The full roadmap of projects lives in [`PROJECTS.md`](PROJECTS.md).
 
+## Start here: flagship projects
+
+For practical use, begin with the production-oriented data tools:
+
+- [`dataset-decontamination`](07-finetuning/dataset-decontamination/) — detect benchmark overlap
+- [`sft-data-prep`](07-finetuning/sft-data-prep/) — clean prompt/response training data
+- [`train-val-split-stratified`](07-finetuning/train-val-split-stratified/) — deterministic leakage-safe splits
+- [`jsonl-validator`](10-tooling/jsonl-validator/) — validate dataset syntax and fields in CI
+
+Four evaluation projects are marked as reusable baselines: tool-calling evaluation,
+LLM-as-judge, inter-annotator agreement, and prompt-injection detection. See the
+[flagship maturity audit](docs/FLAGSHIPS.md) for intended use and limitations.
+
 ---
 
 ## How this repo is built
@@ -67,6 +80,12 @@ cd ai-training-lab
 # dev tooling (ruff + pytest) via uv
 uv sync
 
+# install the unified command locally
+python -m pip install -e .
+
+# inspect the CLI
+ai-training-lab --help
+
 # run any project's tests
 cd 01-llm-evaluations/instruction-following-eval
 python -m pytest
@@ -76,6 +95,14 @@ python -m pytest
 
 ```bash
 python scripts/test_all.py
+```
+
+The unified CLI exposes the most practical workflows:
+
+```bash
+ai-training-lab validate data.jsonl --require id,text --unique id
+ai-training-lab decontaminate train.jsonl eval.jsonl --output results.json
+ai-training-lab test-all
 ```
 
 Every project is tested in its own subprocess. Projects are intentionally

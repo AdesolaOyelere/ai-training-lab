@@ -1,0 +1,24 @@
+# Flagship projects and maturity
+
+The repository uses three maturity levels. They describe intended use, not code quality:
+
+- **Educational** — a focused demonstration with small committed data.
+- **Baseline** — a reusable evaluation starting point that needs domain-specific data or model integration.
+- **Production-oriented** — defensive input handling, deterministic behaviour, CLI usability, and tests make it suitable for adaptation in real pipelines. This is not a warranty or a claim of universal fitness.
+
+## Start here
+
+| Project | Maturity | Why it is a flagship | Important boundary |
+|---|---|---|---|
+| [Dataset Decontamination](../07-finetuning/dataset-decontamination/) | Production-oriented | Indexed n-gram overlap with a measured naive comparison | Lexical overlap is not semantic leakage detection |
+| [SFT Data Prep](../07-finetuning/sft-data-prep/) | Production-oriented | Auditable cleaning stages and drop reporting | Thresholds must be tuned to the target dataset |
+| [Leakage-Safe Split](../07-finetuning/train-val-split-stratified/) | Production-oriented | Duplicate grouping plus deterministic stratification | Exact normalized duplicates, not semantic duplicates |
+| [JSONL Validator](../10-tooling/jsonl-validator/) | Production-oriented | CI-friendly schema, type, uniqueness, and syntax checks | Uses a deliberately small schema language |
+| [Tool-Calling Eval](../06-agentic-tasks/tool-calling-eval-harness/) | Baseline | Separates tool selection, schema validity, and argument correctness | Requires a task-specific catalog and gold calls |
+| [LLM-as-Judge Harness](../01-llm-evaluations/llm-as-judge-harness/) | Baseline | Order swapping exposes position bias | Judge validity still depends on model and rubric |
+| [Inter-Annotator Agreement](../03-rlhf-preference-data/inter-annotator-agreement/) | Baseline | Transparent Cohen and Fleiss kappa implementations | Agreement does not prove label correctness |
+| [Prompt-Injection Detector](../04-red-teaming-safety/prompt-injection-detector/) | Baseline | Auditable defensive patterns with precision/recall scoring | Pattern matching cannot cover novel attacks |
+
+## Audit standard
+
+Flagships were selected for clear public value, deterministic offline execution, committed examples, documented limitations, and unit-tested cores. Promotion to production-oriented additionally requires a practical command-line surface and failure behaviour suitable for automation. Future maturity changes should be justified by tests and documentation rather than project count.

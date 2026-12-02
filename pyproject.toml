@@ -1,11 +1,21 @@
 [project]
 name = "ai-training-lab"
-version = "0.1.0"
+version = "1.0.0"
 description = "Open-source portfolio of AI training, evaluation, and data engineering."
 authors = [{ name = "Adesola Oyelere" }]
 readme = "README.md"
 requires-python = ">=3.11"
-license = { text = "MIT" }
+license = "MIT"
+
+[project.scripts]
+ai-training-lab = "ai_training_lab.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["ai_training_lab"]
 
 [dependency-groups]
 dev = [

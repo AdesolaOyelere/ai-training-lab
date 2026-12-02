@@ -23,6 +23,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 STATUS_ICON = {"done": "✅", "in-progress": "🔨", "planned": "⬜"}
+MATURITY_LABEL = {
+    "educational": "Educational",
+    "baseline": "Baseline",
+    "production-oriented": "Production-oriented",
+}
 
 
 def find_metas() -> list[dict]:
@@ -41,14 +46,15 @@ def find_metas() -> list[dict]:
 def build_table(metas: list[dict]) -> str:
     if not metas:
         return "_No projects with meta.json yet._"
-    lines = ["| Project | Category | Status | Summary |", "|---|---|---|---|"]
+    lines = ["| Project | Category | Maturity | Status | Summary |", "|---|---|---|---|---|"]
     for m in sorted(metas, key=lambda x: (x.get("category", ""), x.get("slug", ""))):
         icon = STATUS_ICON.get(m.get("status", "planned"), "⬜")
         title = m.get("title", m.get("slug", "?"))
         link = f"[{title}]({m['_dir']}/)"
         cat = m.get("category", "")
+        maturity = MATURITY_LABEL.get(m.get("maturity", "educational"), "Educational")
         summary = m.get("summary", "").replace("|", "\\|")
-        lines.append(f"| {link} | `{cat}` | {icon} | {summary} |")
+        lines.append(f"| {link} | `{cat}` | {maturity} | {icon} | {summary} |")
     return "\n".join(lines)
 
 
