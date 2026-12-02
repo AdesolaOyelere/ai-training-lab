@@ -1,5 +1,7 @@
 # AI Training Lab
 
+[![CI](https://github.com/AdesolaOyelere/ai-training-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/AdesolaOyelere/ai-training-lab/actions/workflows/ci.yml)
+
 A working portfolio of AI training, evaluation, and data engineering — plus the Python
 tooling that supports it. Everything here is original, open source, and reproducible.
 
@@ -44,7 +46,7 @@ Every project is self-contained and follows the same shape:
   results/       committed sample output so it is viewable without running anything
 ```
 
-Design rules that keep 100 projects consistent:
+Design rules that keep all projects consistent:
 
 - **Reproducible offline.** Any project that calls a model hides it behind a provider
   interface with a deterministic mock, so tests and CI never need an API key. Real
@@ -69,6 +71,17 @@ uv sync
 cd 01-llm-evaluations/instruction-following-eval
 python -m pytest
 ```
+
+### Verify the complete repository
+
+```bash
+python scripts/test_all.py
+```
+
+Every project is tested in its own subprocess. Projects are intentionally
+self-contained and may reuse short module names such as `eval` or `run`; process
+isolation prevents one project's imports from contaminating another's tests. This is
+the same command used by CI after the repository-wide Ruff check.
 
 To use live models, set `ANTHROPIC_API_KEY`. Without it, everything still runs on the
 committed mock provider and sample data.

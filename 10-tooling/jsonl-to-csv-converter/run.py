@@ -14,8 +14,8 @@ import json
 import os
 from pathlib import Path
 
-from convert import csv_to_jsonl_file, jsonl_to_csv_file
 from eval import load_dataset, run_eval
+from jsonl_csv import csv_to_jsonl_file, jsonl_to_csv_file
 
 HERE = Path(__file__).parent
 

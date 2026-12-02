@@ -7,15 +7,14 @@ import json
 from pathlib import Path
 
 from benchmark import make_corpus
-from decontam import decontaminate, naive_decontaminate, summarize
-from run import load
+from decontam import decontaminate, load_items, naive_decontaminate, summarize
 
 HERE = Path(__file__).resolve().parent.parent
 
 
 def test_committed_dataset_pins_contamination_summary():
-    train_items = load(str(HERE / "train.jsonl"))
-    eval_items = load(str(HERE / "eval_benchmark.jsonl"))
+    train_items = load_items(HERE / "train.jsonl")
+    eval_items = load_items(HERE / "eval_benchmark.jsonl")
     results = decontaminate(train_items, eval_items, n=6, threshold=0.5)
     summary = summarize(results)
 
@@ -25,8 +24,8 @@ def test_committed_dataset_pins_contamination_summary():
 
 
 def test_committed_results_match_a_fresh_run():
-    train_items = load(str(HERE / "train.jsonl"))
-    eval_items = load(str(HERE / "eval_benchmark.jsonl"))
+    train_items = load_items(HERE / "train.jsonl")
+    eval_items = load_items(HERE / "eval_benchmark.jsonl")
     fresh = summarize(decontaminate(train_items, eval_items, n=6, threshold=0.5))
     committed = json.loads((HERE / "results" / "results.json").read_text())
     assert fresh["n_contaminated"] == committed["n_contaminated"]

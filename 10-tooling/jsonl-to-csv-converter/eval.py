@@ -5,7 +5,7 @@ import json
 import tempfile
 from pathlib import Path
 
-from convert import read_csv, write_csv
+from jsonl_csv import read_csv, write_csv
 
 
 def load_dataset(path: str | Path) -> list[dict]:

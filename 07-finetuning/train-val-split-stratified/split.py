@@ -16,6 +16,17 @@ from collections import defaultdict
 _WS = re.compile(r"\s+")
 
 
+def make_demo_dataset() -> list[dict]:
+    """Build the balanced sample dataset used by the example and tests."""
+    rows = []
+    for i in range(10):
+        rows.append({"text": f"positive review number {i} great product", "label": "pos"})
+        rows.append({"text": f"negative review number {i} poor quality", "label": "neg"})
+    rows.append({"text": "positive review number 0 great product", "label": "pos"})
+    rows.append({"text": "negative review number 0 poor quality", "label": "neg"})
+    return rows
+
+
 def _norm(text: str) -> str:
     return _WS.sub(" ", text.strip().lower())
 

@@ -14,14 +14,9 @@ import os
 from dataclasses import asdict
 from pathlib import Path
 
-from decontam import Item, decontaminate, summarize
+from decontam import decontaminate, load_items, summarize
 
 HERE = Path(__file__).parent
-
-
-def load(path: str) -> list[Item]:
-    with open(path, encoding="utf-8") as f:
-        return [Item(**json.loads(line)) for line in f if line.strip()]
 
 
 def write_report(results: list, summary: dict, path: Path) -> None:
@@ -49,8 +44,8 @@ def main() -> int:
     ap.add_argument("--report", action="store_true", help="write results/results.md")
     args = ap.parse_args()
 
-    train_items = load(args.train)
-    eval_items = load(args.eval_set)
+    train_items = load_items(args.train)
+    eval_items = load_items(args.eval_set)
 
     results = decontaminate(train_items, eval_items, n=args.n, threshold=args.threshold)
     summary = summarize(results)

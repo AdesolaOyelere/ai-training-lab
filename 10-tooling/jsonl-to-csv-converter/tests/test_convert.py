@@ -1,5 +1,5 @@
 """Unit tests for JSONL <-> CSV conversion."""
-from convert import (
+from jsonl_csv import (
     csv_dicts_to_rows,
     format_value,
     infer_value,

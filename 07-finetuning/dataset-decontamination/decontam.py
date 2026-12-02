@@ -18,8 +18,10 @@ See `benchmark.py` for the measured speedup between the two.
 """
 from __future__ import annotations
 
+import json
 import re
 from dataclasses import dataclass, field
+from pathlib import Path
 
 _WORD_RE = re.compile(r"[a-z0-9]+")
 
@@ -41,6 +43,12 @@ def shingles(text: str, n: int) -> set[str]:
 class Item:
     id: str
     text: str
+
+
+def load_items(path: str | Path) -> list[Item]:
+    """Load decontamination items from a JSONL file."""
+    with open(path, encoding="utf-8") as file:
+        return [Item(**json.loads(line)) for line in file if line.strip()]
 
 
 @dataclass

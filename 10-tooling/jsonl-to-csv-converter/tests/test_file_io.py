@@ -3,7 +3,7 @@ quotes, embedded newlines) through an actual file on disk, not just in-memory di
 """
 from pathlib import Path
 
-from convert import read_csv, write_csv
+from jsonl_csv import read_csv, write_csv
 
 
 def test_embedded_comma_and_quote_and_newline_survive_a_real_csv_file(tmp_path: Path):

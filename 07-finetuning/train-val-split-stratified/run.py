@@ -8,26 +8,13 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from split import report, split
+from split import make_demo_dataset, report, split
 
 HERE = Path(__file__).parent
 
 
-def make_dataset() -> list[dict]:
-    """20 rows across 2 labels, with a couple of duplicate texts to exercise leakage
-    prevention (the duplicates must not span splits)."""
-    rows = []
-    for i in range(10):
-        rows.append({"text": f"positive review number {i} great product", "label": "pos"})
-        rows.append({"text": f"negative review number {i} poor quality", "label": "neg"})
-    # inject duplicates of two existing texts
-    rows.append({"text": "positive review number 0 great product", "label": "pos"})
-    rows.append({"text": "negative review number 0 poor quality", "label": "neg"})
-    return rows
-
-
 def main() -> int:
-    rows = make_dataset()
+    rows = make_demo_dataset()
     splits = split(rows, ratios=(0.6, 0.2, 0.2), seed=0)
     rep = report(rows, splits)
 

@@ -5,21 +5,20 @@ is pinned."""
 import json
 from pathlib import Path
 
-from run import make_dataset
-from split import check_no_leakage, report, split
+from split import check_no_leakage, make_demo_dataset, report, split
 
 HERE = Path(__file__).resolve().parent.parent
 
 
 def test_partition_is_complete_and_disjoint():
-    rows = make_dataset()
+    rows = make_demo_dataset()
     splits = split(rows, seed=0)
     total = sum(len(v) for v in splits.values())
     assert total == len(rows)                      # every row placed exactly once
 
 
 def test_no_leakage_and_duplicates_stay_together():
-    rows = make_dataset()
+    rows = make_demo_dataset()
     splits = split(rows, seed=0)
     assert check_no_leakage(splits)
     # the two duplicated texts must each sit entirely within one split
@@ -29,7 +28,7 @@ def test_no_leakage_and_duplicates_stay_together():
 
 
 def test_stratification_preserves_balance():
-    rows = make_dataset()
+    rows = make_demo_dataset()
     rep = report(rows, split(rows, seed=0))
     # dataset is 50/50; train should stay balanced
     assert rep["overall_label_props"] == {"neg": 0.5, "pos": 0.5}
@@ -37,7 +36,7 @@ def test_stratification_preserves_balance():
 
 
 def test_determinism():
-    rows = make_dataset()
+    rows = make_demo_dataset()
     a = split(rows, seed=7)
     b = split(rows, seed=7)
     assert [r["text"] for r in a["train"]] == [r["text"] for r in b["train"]]
@@ -47,7 +46,7 @@ def test_determinism():
 
 
 def test_pins_committed_report():
-    rows = make_dataset()
+    rows = make_demo_dataset()
     rep = report(rows, split(rows, ratios=(0.6, 0.2, 0.2), seed=0))
     committed = json.loads((HERE / "results" / "results.json").read_text(encoding="utf-8"))
     assert committed == rep
