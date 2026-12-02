@@ -48,6 +48,12 @@ def test_run_project_tests_with_no_tests_is_a_clean_noop():
     assert result.passed == 0 and result.failed == 0
 
 
+def test_failed_test_output_is_preserved_for_diagnostics():
+    projects = {p.slug: p for p in discover_projects(FIXTURES_ROOT)}
+    result = run_project_tests(projects["failing-project"])
+    assert "FAILED" in result.output or "failed" in result.output
+
+
 def test_run_project_entrypoint_success_and_failure():
     projects = {p.slug: p for p in discover_projects(FIXTURES_ROOT)}
     ok = run_project_entrypoint(projects["passing-project"])

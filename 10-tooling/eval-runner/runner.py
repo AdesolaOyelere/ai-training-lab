@@ -87,7 +87,8 @@ def run_project_tests(project: ProjectInfo, timeout: float = 60.0) -> TestResult
         cwd=project.path, capture_output=True, text=True, timeout=timeout,
     )
     passed, failed = _parse_pytest_summary(proc.stdout)
-    return TestResult(slug=project.slug, passed=passed, failed=failed, exit_code=proc.returncode, output=proc.stdout)
+    output = proc.stdout + proc.stderr
+    return TestResult(slug=project.slug, passed=passed, failed=failed, exit_code=proc.returncode, output=output)
 
 
 def run_project_entrypoint(project: ProjectInfo, timeout: float = 60.0) -> RunResult:

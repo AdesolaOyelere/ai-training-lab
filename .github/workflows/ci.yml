@@ -20,7 +20,7 @@ jobs:
           python-version: "3.11"
           cache: pip
       - name: Install development tools
-        run: python -m pip install -e . build pytest ruff
+        run: python -m pip install -e ".[test]" build ruff
       - name: Lint
         run: ruff check .
       - name: Test all projects in isolation
@@ -29,3 +29,13 @@ jobs:
         run: python -m pytest -q tests
       - name: Build distribution
         run: python -m build
+      - name: Smoke-test built wheel
+        shell: bash
+        run: |
+          python -m venv /tmp/ai-training-lab-wheel
+          wheel_path=$(find dist -name '*.whl' -print -quit)
+          /tmp/ai-training-lab-wheel/bin/python -m pip install "${wheel_path}[test]"
+          /tmp/ai-training-lab-wheel/bin/ai-training-lab --version
+          /tmp/ai-training-lab-wheel/bin/ai-training-lab validate \
+            10-tooling/jsonl-validator/sample_data/good.jsonl \
+            --require id,prompt,response --unique id

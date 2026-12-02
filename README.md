@@ -80,8 +80,8 @@ cd ai-training-lab
 # dev tooling (ruff + pytest) via uv
 uv sync
 
-# install the unified command locally
-python -m pip install -e .
+# install the unified command and repository-test support locally
+python -m pip install -e ".[test]"
 
 # inspect the CLI
 ai-training-lab --help

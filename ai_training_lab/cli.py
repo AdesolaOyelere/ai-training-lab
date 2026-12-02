@@ -115,6 +115,16 @@ def _load_jsonl(path: Path) -> list[dict]:
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
 
 
+def _find_source_root() -> Path | None:
+    """Find a source checkout for repository-only commands.
+
+    Editable installs resolve through ``__file__``; wheel installs can still operate
+    on a checkout when invoked from that checkout or one of its subdirectories.
+    """
+    candidates = [Path.cwd(), *Path.cwd().parents, Path(__file__).resolve().parent.parent]
+    return next((path for path in candidates if (path / "scripts" / "test_all.py").is_file()), None)
+
+
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="ai-training-lab")
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
@@ -159,11 +169,11 @@ def main(argv: list[str] | None = None) -> int:
             else:
                 print(payload, end="")
             return 0
-        root = Path(__file__).resolve().parent.parent
-        test_script = root / "scripts" / "test_all.py"
-        if not test_script.is_file():
+        root = _find_source_root()
+        if root is None:
             print("error: test-all requires an AI Training Lab source checkout", file=sys.stderr)
             return 2
+        test_script = root / "scripts" / "test_all.py"
         return subprocess.run([sys.executable, str(test_script)], check=False).returncode
     except (OSError, json.JSONDecodeError, KeyError, ValueError) as exc:
         print(f"error: {exc}", file=sys.stderr)

@@ -1,6 +1,6 @@
 import json
 
-from ai_training_lab.cli import decontaminate, main, validate_jsonl
+from ai_training_lab.cli import _find_source_root, decontaminate, main, validate_jsonl
 
 
 def test_validate_jsonl_reports_schema_and_duplicate_issues(tmp_path):
@@ -34,3 +34,14 @@ def test_decontaminate_command_writes_json(tmp_path):
     evaluation.write_text('{"id":"e","text":"one two three"}\n', encoding="utf-8")
     assert main(["decontaminate", str(train), str(evaluation), "--shingle-size", "2", "--output", str(output)]) == 0
     assert json.loads(output.read_text())["n_contaminated"] == 1
+
+
+def test_source_checkout_is_found_from_nested_directory(monkeypatch, tmp_path):
+    root = tmp_path / "checkout"
+    nested = root / "some" / "project"
+    nested.mkdir(parents=True)
+    scripts = root / "scripts"
+    scripts.mkdir()
+    (scripts / "test_all.py").write_text("", encoding="utf-8")
+    monkeypatch.chdir(nested)
+    assert _find_source_root() == root
