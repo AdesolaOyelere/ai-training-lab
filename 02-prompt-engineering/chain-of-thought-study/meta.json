@@ -1,0 +1,8 @@
+{
+  "title": "Chain-of-Thought Study",
+  "slug": "chain-of-thought-study",
+  "category": "02-prompt-engineering",
+  "status": "done",
+  "skills": ["prompt-engineering", "ablation", "reasoning", "evaluation"],
+  "summary": "Runs a paired direct-answer versus step-by-step prompting ablation, measuring exact accuracy gains alongside the added response-token cost."
+}

@@ -23,6 +23,7 @@ The table below is generated from each project's `meta.json` (run
 | [RAG Answer Grounding Eval](01-llm-evaluations/rag-answer-grounding-eval/) | `01-llm-evaluations` | ✅ | Checks whether RAG answers cite existing retrieved chunks and whether cited evidence lexically supports the answer, with auditable failure reasons. |
 | [Refusal Calibration Eval](01-llm-evaluations/refusal-calibration-eval/) | `01-llm-evaluations` | ✅ | Measures unsafe-request refusal recall and benign-request answer rate separately, exposing both unsafe compliance and over-refusal. |
 | [Summarization Quality Eval](01-llm-evaluations/summarization-quality-eval/) | `01-llm-evaluations` | ✅ | Reference-based summary scoring on three axes — coverage of key points, faithfulness (hallucination proxy), and conciseness — deterministic and with no judge model. |
+| [Chain-of-Thought Study](02-prompt-engineering/chain-of-thought-study/) | `02-prompt-engineering` | ✅ | Runs a paired direct-answer versus step-by-step prompting ablation, measuring exact accuracy gains alongside the added response-token cost. |
 | [Few-Shot vs Zero-Shot Ablation](02-prompt-engineering/few-shot-vs-zeroshot-ablation/) | `02-prompt-engineering` | ✅ | A controlled ablation measuring accuracy as few-shot exemplars are added (0 -> 9), producing an honest, reproducible few-shot curve on an intent-classification task. |
 | [Prompt Linter](02-prompt-engineering/prompt-linter/) | `02-prompt-engineering` | ✅ | Flags prompt anti-patterns (no output format, undelimited input, conflicting length, vague quantifiers, structure without an example) and scores a prompt 0-100 — best practices as code. |
 | [Self-Consistency Voting](02-prompt-engineering/self-consistency-voting/) | `02-prompt-engineering` | ✅ | Majority vote over sampled answers (self-consistency) with answer normalization and a deterministic tie-break, measured against single-sample accuracy to quantify the gain. |
@@ -83,7 +84,7 @@ The table below is generated from each project's `meta.json` (run
 ### 02 · Prompt Engineering
 - ✅ `prompt-linter` — flag prompt anti-patterns and score prompt quality
 - ✅ `few-shot-vs-zeroshot-ablation` — measured effect of exemplars
-- ⬜ `chain-of-thought-study` — CoT vs direct on reasoning tasks
+- ✅ `chain-of-thought-study` — CoT vs direct on reasoning tasks
 - ⬜ `system-prompt-design-lab` — persona/constraint system-prompt studies
 - ✅ `structured-output-reliability` — JSON-mode reliability under stress
 - ✅ `self-consistency-voting` — majority vote over sampled chains

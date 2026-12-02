@@ -1,0 +1,61 @@
+{
+  "items": 6,
+  "direct_accuracy": 0.6667,
+  "cot_accuracy": 0.8333,
+  "accuracy_delta": 0.1667,
+  "mean_direct_tokens": 3.5,
+  "mean_cot_tokens": 20.83,
+  "extra_tokens_per_item": 17.33,
+  "cot_only_wins": 2,
+  "direct_only_wins": 1,
+  "per_item": [
+    {
+      "id": "percent",
+      "direct_correct": false,
+      "cot_correct": true,
+      "direct_tokens": 3,
+      "cot_tokens": 19,
+      "outcome": "cot_only"
+    },
+    {
+      "id": "rate",
+      "direct_correct": true,
+      "cot_correct": true,
+      "direct_tokens": 6,
+      "cot_tokens": 21,
+      "outcome": "both_correct"
+    },
+    {
+      "id": "sequence",
+      "direct_correct": false,
+      "cot_correct": true,
+      "direct_tokens": 3,
+      "cot_tokens": 27,
+      "outcome": "cot_only"
+    },
+    {
+      "id": "logic",
+      "direct_correct": true,
+      "cot_correct": true,
+      "direct_tokens": 3,
+      "cot_tokens": 21,
+      "outcome": "both_correct"
+    },
+    {
+      "id": "trap",
+      "direct_correct": true,
+      "cot_correct": true,
+      "direct_tokens": 3,
+      "cot_tokens": 16,
+      "outcome": "both_correct"
+    },
+    {
+      "id": "cot-slip",
+      "direct_correct": true,
+      "cot_correct": false,
+      "direct_tokens": 3,
+      "cot_tokens": 21,
+      "outcome": "direct_only"
+    }
+  ]
+}

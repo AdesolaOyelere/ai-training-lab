@@ -1,0 +1,2 @@
+# Runtime is Python standard library only.
+# Development uses pytest and ruff from the repository environment.
