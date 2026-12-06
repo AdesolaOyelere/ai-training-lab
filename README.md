@@ -102,9 +102,14 @@ The unified CLI exposes the most practical workflows:
 
 ```bash
 ai-training-lab validate data.jsonl --require id,text --unique id
+ai-training-lab validate data.jsonl --no-blank --max-show 20 --format json
 ai-training-lab decontaminate train.jsonl eval.jsonl --output results.json
 ai-training-lab test-all
 ```
+
+Validation streams JSONL instead of loading the complete file and can cap retained
+diagnostics for large datasets. Decontamination validates `{id, text}` records and
+writes output atomically, including when the destination directory does not yet exist.
 
 Every project is tested in its own subprocess. Projects are intentionally
 self-contained and may reuse short module names such as `eval` or `run`; process

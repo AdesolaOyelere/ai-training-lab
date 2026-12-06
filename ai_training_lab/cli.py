@@ -3,15 +3,37 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import subprocess
 import sys
 from collections import defaultdict
+from dataclasses import dataclass
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 
 from ai_training_lab import __version__
 
 _WORD = re.compile(r"[a-z0-9]+")
+_TYPE_ALIASES = {
+    "str": str,
+    "string": str,
+    "int": int,
+    "number": (int, float),
+    "bool": bool,
+    "list": list,
+    "array": list,
+    "object": dict,
+    "dict": dict,
+}
+
+
+@dataclass(frozen=True)
+class ValidationReport:
+    records: int
+    lines: int
+    total_issues: int
+    issues: list[str]
 
 
 def _csv(value: str | None) -> list[str]:
@@ -24,56 +46,80 @@ def _type_spec(value: str | None) -> dict[str, str]:
         if ":" not in part:
             raise ValueError(f"invalid type constraint {part!r}; expected field:type")
         field, name = part.split(":", 1)
-        result[field.strip()] = name.strip()
+        field, name = field.strip(), name.strip()
+        if not field or name not in _TYPE_ALIASES:
+            raise ValueError(f"invalid type constraint {part!r}")
+        result[field] = name
     return result
 
 
+def validate_jsonl_report(
+    path: Path,
+    required: list[str],
+    types: dict[str, str],
+    unique: str | None,
+    *,
+    allow_blank: bool = True,
+    max_issues: int | None = None,
+) -> ValidationReport:
+    """Stream a JSONL file and return bounded diagnostics plus complete counts."""
+    unknown = sorted(set(types.values()) - set(_TYPE_ALIASES))
+    if unknown:
+        raise ValueError(f"unknown type(s): {', '.join(unknown)}")
+    if max_issues is not None and max_issues < 0:
+        raise ValueError("max_issues must be non-negative")
+
+    issues: list[str] = []
+    total_issues = records = lines = 0
+    seen: dict[str, int] = {}
+
+    def add_issue(message: str) -> None:
+        nonlocal total_issues
+        total_issues += 1
+        if max_issues is None or len(issues) < max_issues:
+            issues.append(message)
+
+    with path.open(encoding="utf-8-sig") as file:
+        for line_number, line in enumerate(file, 1):
+            lines = line_number
+            if not line.strip():
+                if not allow_blank:
+                    add_issue(f"line {line_number}: blank_line: empty line not allowed")
+                continue
+            records += 1
+            try:
+                record = json.loads(line)
+            except json.JSONDecodeError as exc:
+                add_issue(f"line {line_number}: invalid_json: {exc.msg}")
+                continue
+            if not isinstance(record, dict):
+                add_issue(f"line {line_number}: not_an_object: got {type(record).__name__}")
+                continue
+            for field in required:
+                if field not in record:
+                    add_issue(f"line {line_number}: missing_field: {field}")
+                elif record[field] is None or record[field] in ("", [], {}):
+                    add_issue(f"line {line_number}: empty_field: {field}")
+            for field, type_name in types.items():
+                expected = _TYPE_ALIASES[type_name]
+                if field in record and (
+                    not isinstance(record[field], expected)
+                    or (isinstance(record[field], bool) and type_name in {"int", "number"})
+                ):
+                    add_issue(f"line {line_number}: wrong_type: {field} wants {type_name}")
+            if unique and unique in record:
+                key = json.dumps(record[unique], sort_keys=True)
+                if key in seen:
+                    add_issue(f"line {line_number}: duplicate_key: {unique} first seen on line {seen[key]}")
+                else:
+                    seen[key] = line_number
+
+    return ValidationReport(records, lines, total_issues, issues)
+
+
 def validate_jsonl(path: Path, required: list[str], types: dict[str, str], unique: str | None) -> list[str]:
-    aliases = {
-        "str": str,
-        "string": str,
-        "int": int,
-        "number": (int, float),
-        "bool": bool,
-        "list": list,
-        "array": list,
-        "object": dict,
-        "dict": dict,
-    }
-    issues = []
-    seen = {}
-    for line_number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
-        if not line.strip():
-            continue
-        try:
-            record = json.loads(line)
-        except json.JSONDecodeError as exc:
-            issues.append(f"line {line_number}: invalid_json: {exc.msg}")
-            continue
-        if not isinstance(record, dict):
-            issues.append(f"line {line_number}: not_an_object: got {type(record).__name__}")
-            continue
-        for field in required:
-            if field not in record:
-                issues.append(f"line {line_number}: missing_field: {field}")
-            elif record[field] is None or record[field] in ("", [], {}):
-                issues.append(f"line {line_number}: empty_field: {field}")
-        for field, type_name in types.items():
-            expected = aliases.get(type_name)
-            if expected is None:
-                issues.append(f"line {line_number}: unknown_type: {field}:{type_name}")
-            elif field in record and (
-                not isinstance(record[field], expected)
-                or (isinstance(record[field], bool) and type_name in {"int", "number"})
-            ):
-                issues.append(f"line {line_number}: wrong_type: {field} wants {type_name}")
-        if unique and unique in record:
-            key = json.dumps(record[unique], sort_keys=True)
-            if key in seen:
-                issues.append(f"line {line_number}: duplicate_key: {unique} first seen on line {seen[key]}")
-            else:
-                seen[key] = line_number
-    return issues
+    """Compatibility wrapper returning all validation issue strings."""
+    return validate_jsonl_report(path, required, types, unique).issues
 
 
 def _shingles(text: str, size: int) -> set[str]:
@@ -84,6 +130,13 @@ def _shingles(text: str, size: int) -> set[str]:
 
 
 def decontaminate(train: list[dict], evaluation: list[dict], size: int, threshold: float) -> dict:
+    if size < 1:
+        raise ValueError("shingle size must be positive")
+    if not 0 <= threshold <= 1:
+        raise ValueError("threshold must be between 0 and 1")
+    _validate_dataset_items(train, "train")
+    _validate_dataset_items(evaluation, "evaluation")
+
     index: dict[str, set[str]] = defaultdict(set)
     for item in evaluation:
         for shingle in _shingles(item["text"], size):
@@ -111,8 +164,51 @@ def decontaminate(train: list[dict], evaluation: list[dict], size: int, threshol
     }
 
 
-def _load_jsonl(path: Path) -> list[dict]:
-    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+def _validate_dataset_items(items: list[dict], label: str) -> None:
+    seen: dict[str, int] = {}
+    for index, item in enumerate(items, 1):
+        if not isinstance(item, dict):
+            raise ValueError(f"{label} record {index}: expected object")
+        item_id = item.get("id")
+        text = item.get("text")
+        if not isinstance(item_id, str) or not item_id.strip():
+            raise ValueError(f"{label} record {index}: id must be a non-empty string")
+        if not isinstance(text, str) or not text.strip():
+            raise ValueError(f"{label} record {index}: text must be a non-empty string")
+        if item_id in seen:
+            raise ValueError(f"{label} record {index}: duplicate id {item_id!r} first seen at record {seen[item_id]}")
+        seen[item_id] = index
+
+
+def _load_dataset(path: Path, label: str) -> list[dict]:
+    items = []
+    with path.open(encoding="utf-8-sig") as file:
+        for line_number, line in enumerate(file, 1):
+            if not line.strip():
+                continue
+            try:
+                item = json.loads(line)
+            except json.JSONDecodeError as exc:
+                raise ValueError(f"{label} line {line_number}: invalid JSON: {exc.msg}") from exc
+            items.append(item)
+    _validate_dataset_items(items, label)
+    return items
+
+
+def _write_json_atomic(path: Path, payload: str) -> None:
+    """Write output atomically so a failed process cannot leave partial JSON."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary: Path | None = None
+    try:
+        with NamedTemporaryFile("w", encoding="utf-8", dir=path.parent, prefix=f".{path.name}.", delete=False) as file:
+            file.write(payload)
+            file.flush()
+            os.fsync(file.fileno())
+            temporary = Path(file.name)
+        os.replace(temporary, path)
+    finally:
+        if temporary is not None and temporary.exists():
+            temporary.unlink()
 
 
 def _find_source_root() -> Path | None:
@@ -135,6 +231,9 @@ def _build_parser() -> argparse.ArgumentParser:
     validate.add_argument("--require", help="comma-separated required fields")
     validate.add_argument("--types", help="comma-separated field:type constraints")
     validate.add_argument("--unique", help="field that must be unique")
+    validate.add_argument("--no-blank", action="store_true", help="reject blank lines")
+    validate.add_argument("--max-show", type=int, default=50, help="maximum diagnostics to retain and print")
+    validate.add_argument("--format", choices=("text", "json"), default="text", help="output format")
 
     decontam = commands.add_parser("decontaminate", help="detect train/eval text overlap")
     decontam.add_argument("train", type=Path)
@@ -152,20 +251,48 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     try:
         if args.command == "validate":
-            issues = validate_jsonl(args.path, _csv(args.require), _type_spec(args.types), args.unique)
-            for issue in issues:
-                print(issue)
-            print(f"{'FAIL' if issues else 'OK'}: {len(issues)} issue(s)")
-            return 1 if issues else 0
+            if args.max_show < 0:
+                parser.error("--max-show must be non-negative")
+            report = validate_jsonl_report(
+                args.path,
+                _csv(args.require),
+                _type_spec(args.types),
+                args.unique,
+                allow_blank=not args.no_blank,
+                max_issues=args.max_show,
+            )
+            if args.format == "json":
+                print(json.dumps({
+                    "valid": report.total_issues == 0,
+                    "records": report.records,
+                    "lines": report.lines,
+                    "total_issues": report.total_issues,
+                    "issues": report.issues,
+                    "issues_truncated": report.total_issues > len(report.issues),
+                }, indent=2))
+            else:
+                for issue in report.issues:
+                    print(issue)
+                hidden = report.total_issues - len(report.issues)
+                if hidden:
+                    print(f"... and {hidden} more issue(s)")
+                print(
+                    f"{'FAIL' if report.total_issues else 'OK'}: {report.records} record(s), "
+                    f"{report.total_issues} issue(s)"
+                )
+            return 1 if report.total_issues else 0
         if args.command == "decontaminate":
             if args.shingle_size < 1 or not 0 <= args.threshold <= 1:
                 parser.error("--shingle-size must be positive and --threshold must be between 0 and 1")
             result = decontaminate(
-                _load_jsonl(args.train), _load_jsonl(args.evaluation), args.shingle_size, args.threshold
+                _load_dataset(args.train, "train"),
+                _load_dataset(args.evaluation, "evaluation"),
+                args.shingle_size,
+                args.threshold,
             )
             payload = json.dumps(result, indent=2) + "\n"
             if args.output:
-                args.output.write_text(payload, encoding="utf-8")
+                _write_json_atomic(args.output, payload)
             else:
                 print(payload, end="")
             return 0

@@ -3,6 +3,16 @@
 All notable changes to AI Training Lab are documented here. This project follows
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+
+- JSONL validation now streams input, reports record and line counts, supports strict
+  blank-line policy, bounds retained diagnostics, and offers structured JSON output.
+- Dataset decontamination now validates record schemas and unique IDs, rejects invalid
+  parameters at the library boundary, creates nested output directories, and writes
+  results atomically to protect existing files from partial output.
+
 ## [1.0.0] — 2026-12-02
 
 ### Added
@@ -27,3 +37,4 @@ All notable changes to AI Training Lab are documented here. This project follows
 - All 50 metadata records and 74 local documentation links were audited successfully.
 
 [1.0.0]: https://github.com/AdesolaOyelere/ai-training-lab/releases/tag/v1.0.0
+[Unreleased]: https://github.com/AdesolaOyelere/ai-training-lab/compare/v1.0.0...HEAD
