@@ -11,8 +11,8 @@ The repository uses three maturity levels. They describe intended use, not code 
 | Project | Maturity | Why it is a flagship | Important boundary |
 |---|---|---|---|
 | [Dataset Decontamination](../07-finetuning/dataset-decontamination/) | Production-oriented | Indexed n-gram overlap with a measured naive comparison | Lexical overlap is not semantic leakage detection |
-| [SFT Data Prep](../07-finetuning/sft-data-prep/) | Production-oriented | Auditable cleaning stages and drop reporting | Thresholds must be tuned to the target dataset |
-| [Leakage-Safe Split](../07-finetuning/train-val-split-stratified/) | Production-oriented | Duplicate grouping plus deterministic stratification | Exact normalized duplicates, not semantic duplicates |
+| [SFT Data Prep](../07-finetuning/sft-data-prep/) | Production-oriented | Streaming `prepare-sft` command, atomic messages output, and auditable cleaning stages | Thresholds must be tuned to the target dataset |
+| [Leakage-Safe Split](../07-finetuning/train-val-split-stratified/) | Production-oriented | `split` command with duplicate grouping, conflicting-label rejection, and deterministic stratification | Normalized exact duplicates, not semantic duplicates |
 | [JSONL Validator](../10-tooling/jsonl-validator/) | Production-oriented | CI-friendly schema, type, uniqueness, and syntax checks | Uses a deliberately small schema language |
 | [Tool-Calling Eval](../06-agentic-tasks/tool-calling-eval-harness/) | Baseline | Separates tool selection, schema validity, and argument correctness | Requires a task-specific catalog and gold calls |
 | [LLM-as-Judge Harness](../01-llm-evaluations/llm-as-judge-harness/) | Baseline | Order swapping exposes position bias | Judge validity still depends on model and rubric |

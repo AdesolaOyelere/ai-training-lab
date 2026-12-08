@@ -3,16 +3,17 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import re
 import subprocess
 import sys
 from collections import defaultdict
 from dataclasses import dataclass
 from pathlib import Path
-from tempfile import NamedTemporaryFile
 
 from ai_training_lab import __version__
+from ai_training_lab.dataio import write_json_atomic as _write_json_atomic
+from ai_training_lab.sft import SFTPreparer, prepare_sft_file
+from ai_training_lab.splitting import parse_ratios, split_jsonl_file
 
 _WORD = re.compile(r"[a-z0-9]+")
 _TYPE_ALIASES = {
@@ -195,22 +196,6 @@ def _load_dataset(path: Path, label: str) -> list[dict]:
     return items
 
 
-def _write_json_atomic(path: Path, payload: str) -> None:
-    """Write output atomically so a failed process cannot leave partial JSON."""
-    path.parent.mkdir(parents=True, exist_ok=True)
-    temporary: Path | None = None
-    try:
-        with NamedTemporaryFile("w", encoding="utf-8", dir=path.parent, prefix=f".{path.name}.", delete=False) as file:
-            file.write(payload)
-            file.flush()
-            os.fsync(file.fileno())
-            temporary = Path(file.name)
-        os.replace(temporary, path)
-    finally:
-        if temporary is not None and temporary.exists():
-            temporary.unlink()
-
-
 def _find_source_root() -> Path | None:
     """Find a source checkout for repository-only commands.
 
@@ -241,6 +226,26 @@ def _build_parser() -> argparse.ArgumentParser:
     decontam.add_argument("--shingle-size", type=int, default=6)
     decontam.add_argument("--threshold", type=float, default=0.5)
     decontam.add_argument("--output", type=Path)
+
+    sft = commands.add_parser("prepare-sft", help="clean prompt/response JSONL into messages JSONL")
+    sft.add_argument("input", type=Path)
+    sft.add_argument("output", type=Path)
+    sft.add_argument("--report", type=Path, help="optional JSON report path")
+    sft.add_argument("--prompt-field", default="prompt")
+    sft.add_argument("--response-field", default="response")
+    sft.add_argument("--system-field", default="system")
+    sft.add_argument("--min-prompt-chars", type=int, default=3)
+    sft.add_argument("--min-response-chars", type=int, default=1)
+    sft.add_argument("--max-prompt-chars", type=int, default=2000)
+    sft.add_argument("--max-response-chars", type=int, default=4000)
+
+    split = commands.add_parser("split", help="create stratified leakage-safe JSONL splits")
+    split.add_argument("input", type=Path)
+    split.add_argument("output_dir", type=Path)
+    split.add_argument("--ratios", default="0.6,0.2,0.2", help="train,val,test ratios")
+    split.add_argument("--seed", type=int, default=0)
+    split.add_argument("--text-field", default="text")
+    split.add_argument("--label-field", default="label")
 
     commands.add_parser("test-all", help="run every project test suite in isolation")
     return parser
@@ -292,9 +297,35 @@ def main(argv: list[str] | None = None) -> int:
             )
             payload = json.dumps(result, indent=2) + "\n"
             if args.output:
-                _write_json_atomic(args.output, payload)
+                _write_json_atomic(args.output, result)
             else:
                 print(payload, end="")
+            return 0
+        if args.command == "prepare-sft":
+            preparer = SFTPreparer(
+                prompt_field=args.prompt_field,
+                response_field=args.response_field,
+                system_field=args.system_field,
+                min_prompt_chars=args.min_prompt_chars,
+                min_response_chars=args.min_response_chars,
+                max_prompt_chars=args.max_prompt_chars,
+                max_response_chars=args.max_response_chars,
+            )
+            report = prepare_sft_file(args.input, args.output, preparer)
+            if args.report:
+                _write_json_atomic(args.report, report)
+            print(json.dumps(report, indent=2))
+            return 0
+        if args.command == "split":
+            report = split_jsonl_file(
+                args.input,
+                args.output_dir,
+                parse_ratios(args.ratios),
+                args.seed,
+                args.text_field,
+                args.label_field,
+            )
+            print(json.dumps(report, indent=2))
             return 0
         root = _find_source_root()
         if root is None:

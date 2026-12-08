@@ -39,3 +39,8 @@ jobs:
           /tmp/ai-training-lab-wheel/bin/ai-training-lab validate \
             10-tooling/jsonl-validator/sample_data/good.jsonl \
             --require id,prompt,response --unique id
+          /tmp/ai-training-lab-wheel/bin/ai-training-lab prepare-sft \
+            07-finetuning/sft-data-prep/raw.jsonl /tmp/sft.jsonl \
+            --report /tmp/sft-report.json
+          /tmp/ai-training-lab-wheel/bin/ai-training-lab split \
+            tests/fixtures/labeled.jsonl /tmp/splits --seed 42

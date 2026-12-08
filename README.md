@@ -104,12 +104,18 @@ The unified CLI exposes the most practical workflows:
 ai-training-lab validate data.jsonl --require id,text --unique id
 ai-training-lab validate data.jsonl --no-blank --max-show 20 --format json
 ai-training-lab decontaminate train.jsonl eval.jsonl --output results.json
+ai-training-lab prepare-sft raw.jsonl sft.jsonl --report sft-report.json
+ai-training-lab split labeled.jsonl splits/ --ratios 0.7,0.15,0.15 --seed 42
 ai-training-lab test-all
 ```
 
 Validation streams JSONL instead of loading the complete file and can cap retained
 diagnostics for large datasets. Decontamination validates `{id, text}` records and
 writes output atomically, including when the destination directory does not yet exist.
+SFT preparation streams raw records into chat `messages` format with an auditable drop
+report. Dataset splitting keeps normalized duplicates together, rejects conflicting
+labels, and writes deterministic `train.jsonl`, `val.jsonl`, and `test.jsonl` files plus
+`split-report.json`.
 
 Every project is tested in its own subprocess. Projects are intentionally
 self-contained and may reuse short module names such as `eval` or `run`; process

@@ -12,6 +12,12 @@ All notable changes to AI Training Lab are documented here. This project follows
 - Dataset decontamination now validates record schemas and unique IDs, rejects invalid
   parameters at the library boundary, creates nested output directories, and writes
   results atomically to protect existing files from partial output.
+- Added streaming `prepare-sft` with configurable field names and length limits,
+  case-insensitive deduplication, messages-format output, atomic writes, and a complete
+  per-stage provenance report.
+- Added deterministic `split` with schema validation, conflicting-label detection,
+  SHA-256 duplicate grouping, largest-remainder ratio allocation, leakage-safe outputs,
+  and a committed split report.
 
 ## [1.0.0] — 2026-12-02
 

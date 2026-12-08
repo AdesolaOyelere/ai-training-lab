@@ -1,0 +1,7 @@
+{"id":"p0","text":"positive zero","label":"pos"}
+{"id":"p1","text":"positive one","label":"pos"}
+{"id":"p2","text":"positive two","label":"pos"}
+{"id":"n0","text":"negative zero","label":"neg"}
+{"id":"n1","text":"negative one","label":"neg"}
+{"id":"n2","text":"negative two","label":"neg"}
+{"id":"p0-copy","text":" POSITIVE   ZERO ","label":"pos"}

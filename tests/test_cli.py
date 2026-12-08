@@ -92,7 +92,7 @@ def test_atomic_writer_preserves_existing_output_on_replace_failure(tmp_path, mo
     def fail_replace(*_args):
         raise OSError("simulated replacement failure")
 
-    monkeypatch.setattr("ai_training_lab.cli.os.replace", fail_replace)
+    monkeypatch.setattr("ai_training_lab.dataio.os.replace", fail_replace)
     with pytest.raises(OSError, match="simulated"):
         _write_json_atomic(output, '{"new": true}\n')
     assert output.read_text(encoding="utf-8") == '{"old": true}\n'
