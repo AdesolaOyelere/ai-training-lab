@@ -44,3 +44,9 @@ jobs:
             --report /tmp/sft-report.json
           /tmp/ai-training-lab-wheel/bin/ai-training-lab split \
             tests/fixtures/labeled.jsonl /tmp/splits --seed 42
+          /tmp/ai-training-lab-wheel/bin/ai-training-lab evaluate-tools \
+            tests/fixtures/tool-catalog.json tests/fixtures/tool-calls.jsonl \
+            --output /tmp/tool-report.json
+          /tmp/ai-training-lab-wheel/bin/ai-training-lab judge-pairs \
+            tests/fixtures/judge-verdicts.jsonl --a-name alpha --b-name beta \
+            --output /tmp/judge-report.json

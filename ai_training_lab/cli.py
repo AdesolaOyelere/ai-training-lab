@@ -12,8 +12,10 @@ from pathlib import Path
 
 from ai_training_lab import __version__
 from ai_training_lab.dataio import write_json_atomic as _write_json_atomic
+from ai_training_lab.pairwise import evaluate_judgement_file
 from ai_training_lab.sft import SFTPreparer, prepare_sft_file
 from ai_training_lab.splitting import parse_ratios, split_jsonl_file
+from ai_training_lab.tool_eval import evaluate_tool_file
 
 _WORD = re.compile(r"[a-z0-9]+")
 _TYPE_ALIASES = {
@@ -247,6 +249,17 @@ def _build_parser() -> argparse.ArgumentParser:
     split.add_argument("--text-field", default="text")
     split.add_argument("--label-field", default="label")
 
+    tool_eval = commands.add_parser("evaluate-tools", help="score recorded tool calls against a catalog")
+    tool_eval.add_argument("catalog", type=Path, help="JSON tool catalog")
+    tool_eval.add_argument("records", type=Path, help="JSONL expected and actual calls")
+    tool_eval.add_argument("--output", type=Path, help="optional JSON report path")
+
+    judge = commands.add_parser("judge-pairs", help="aggregate order-swapped pairwise verdicts")
+    judge.add_argument("input", type=Path, help="JSONL recorded verdicts")
+    judge.add_argument("--output", type=Path, help="optional JSON report path")
+    judge.add_argument("--a-name", default="a", help="name for the first model")
+    judge.add_argument("--b-name", default="b", help="name for the second model")
+
     commands.add_parser("test-all", help="run every project test suite in isolation")
     return parser
 
@@ -325,6 +338,14 @@ def main(argv: list[str] | None = None) -> int:
                 args.text_field,
                 args.label_field,
             )
+            print(json.dumps(report, indent=2))
+            return 0
+        if args.command == "evaluate-tools":
+            report = evaluate_tool_file(args.catalog, args.records, args.output)
+            print(json.dumps(report, indent=2))
+            return 0
+        if args.command == "judge-pairs":
+            report = evaluate_judgement_file(args.input, args.output, args.a_name, args.b_name)
             print(json.dumps(report, indent=2))
             return 0
         root = _find_source_root()

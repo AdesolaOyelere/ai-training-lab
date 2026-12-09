@@ -106,6 +106,8 @@ ai-training-lab validate data.jsonl --no-blank --max-show 20 --format json
 ai-training-lab decontaminate train.jsonl eval.jsonl --output results.json
 ai-training-lab prepare-sft raw.jsonl sft.jsonl --report sft-report.json
 ai-training-lab split labeled.jsonl splits/ --ratios 0.7,0.15,0.15 --seed 42
+ai-training-lab evaluate-tools catalog.json calls.jsonl --output tool-report.json
+ai-training-lab judge-pairs verdicts.jsonl --a-name model-a --b-name model-b --output judge-report.json
 ai-training-lab test-all
 ```
 
@@ -115,7 +117,10 @@ writes output atomically, including when the destination directory does not yet 
 SFT preparation streams raw records into chat `messages` format with an auditable drop
 report. Dataset splitting keeps normalized duplicates together, rejects conflicting
 labels, and writes deterministic `train.jsonl`, `val.jsonl`, and `test.jsonl` files plus
-`split-report.json`.
+`split-report.json`. Tool evaluation separately reports schema validity, tool selection,
+and exact argument accuracy from provider-agnostic recorded calls. Pairwise judging
+combines order-swapped verdicts conservatively and reports judge consistency and
+position bias rather than hiding disagreements in a single score.
 
 Every project is tested in its own subprocess. Projects are intentionally
 self-contained and may reuse short module names such as `eval` or `run`; process

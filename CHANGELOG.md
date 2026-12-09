@@ -18,6 +18,10 @@ All notable changes to AI Training Lab are documented here. This project follows
 - Added deterministic `split` with schema validation, conflicting-label detection,
   SHA-256 duplicate grouping, largest-remainder ratio allocation, leakage-safe outputs,
   and a committed split report.
+- Added provider-agnostic `evaluate-tools` for strict catalog validation and separate
+  tool-selection, argument-match, schema-validity, and full-pass metrics.
+- Added `judge-pairs` for conservative order-swapped verdict aggregation with explicit
+  consistency and position-bias reporting.
 
 ## [1.0.0] — 2026-12-02
 

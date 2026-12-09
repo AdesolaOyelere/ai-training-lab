@@ -14,8 +14,8 @@ The repository uses three maturity levels. They describe intended use, not code 
 | [SFT Data Prep](../07-finetuning/sft-data-prep/) | Production-oriented | Streaming `prepare-sft` command, atomic messages output, and auditable cleaning stages | Thresholds must be tuned to the target dataset |
 | [Leakage-Safe Split](../07-finetuning/train-val-split-stratified/) | Production-oriented | `split` command with duplicate grouping, conflicting-label rejection, and deterministic stratification | Normalized exact duplicates, not semantic duplicates |
 | [JSONL Validator](../10-tooling/jsonl-validator/) | Production-oriented | CI-friendly schema, type, uniqueness, and syntax checks | Uses a deliberately small schema language |
-| [Tool-Calling Eval](../06-agentic-tasks/tool-calling-eval-harness/) | Baseline | Separates tool selection, schema validity, and argument correctness | Requires a task-specific catalog and gold calls |
-| [LLM-as-Judge Harness](../01-llm-evaluations/llm-as-judge-harness/) | Baseline | Order swapping exposes position bias | Judge validity still depends on model and rubric |
+| [Tool-Calling Eval](../06-agentic-tasks/tool-calling-eval-harness/) | Production-oriented | Installed `evaluate-tools` command separates selection, schema validity, and exact arguments | Requires a task-specific catalog and gold calls |
+| [LLM-as-Judge Harness](../01-llm-evaluations/llm-as-judge-harness/) | Production-oriented | Installed `judge-pairs` command aggregates order swaps and quantifies position bias | Judge validity still depends on model and rubric |
 | [Inter-Annotator Agreement](../03-rlhf-preference-data/inter-annotator-agreement/) | Baseline | Transparent Cohen and Fleiss kappa implementations | Agreement does not prove label correctness |
 | [Prompt-Injection Detector](../04-red-teaming-safety/prompt-injection-detector/) | Baseline | Auditable defensive patterns with precision/recall scoring | Pattern matching cannot cover novel attacks |
 

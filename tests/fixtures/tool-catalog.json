@@ -1,0 +1,7 @@
+{
+  "weather": {
+    "required": ["city"],
+    "optional": ["days"],
+    "types": {"city": "str", "days": "int"}
+  }
+}
