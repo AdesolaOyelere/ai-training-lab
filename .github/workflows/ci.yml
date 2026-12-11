@@ -50,3 +50,7 @@ jobs:
           /tmp/ai-training-lab-wheel/bin/ai-training-lab judge-pairs \
             tests/fixtures/judge-verdicts.jsonl --a-name alpha --b-name beta \
             --output /tmp/judge-report.json
+          /tmp/ai-training-lab-wheel/bin/ai-training-lab agreement \
+            tests/fixtures/annotations.jsonl --output /tmp/agreement-report.json
+          /tmp/ai-training-lab-wheel/bin/ai-training-lab detect-injections \
+            tests/fixtures/injections.jsonl --output /tmp/injection-report.json

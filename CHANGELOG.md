@@ -22,6 +22,10 @@ All notable changes to AI Training Lab are documented here. This project follows
   tool-selection, argument-match, schema-validity, and full-pass metrics.
 - Added `judge-pairs` for conservative order-swapped verdict aggregation with explicit
   consistency and position-bias reporting.
+- Added `agreement` with duplicate-rating rejection, pair-level coverage and Cohen's
+  kappa, plus Fleiss' kappa only for valid balanced annotation panels.
+- Added `detect-injections` for bounded labeled or unlabeled JSONL scans, transparent
+  signal categories, strict dataset validation, and classification metrics.
 
 ## [1.0.0] — 2026-12-02
 

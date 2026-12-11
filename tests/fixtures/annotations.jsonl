@@ -1,0 +1,4 @@
+{"item":"one","annotator":"a","label":"yes"}
+{"item":"one","annotator":"b","label":"yes"}
+{"item":"two","annotator":"a","label":"no"}
+{"item":"two","annotator":"b","label":"yes"}

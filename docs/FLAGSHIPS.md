@@ -16,8 +16,8 @@ The repository uses three maturity levels. They describe intended use, not code 
 | [JSONL Validator](../10-tooling/jsonl-validator/) | Production-oriented | CI-friendly schema, type, uniqueness, and syntax checks | Uses a deliberately small schema language |
 | [Tool-Calling Eval](../06-agentic-tasks/tool-calling-eval-harness/) | Production-oriented | Installed `evaluate-tools` command separates selection, schema validity, and exact arguments | Requires a task-specific catalog and gold calls |
 | [LLM-as-Judge Harness](../01-llm-evaluations/llm-as-judge-harness/) | Production-oriented | Installed `judge-pairs` command aggregates order swaps and quantifies position bias | Judge validity still depends on model and rubric |
-| [Inter-Annotator Agreement](../03-rlhf-preference-data/inter-annotator-agreement/) | Baseline | Transparent Cohen and Fleiss kappa implementations | Agreement does not prove label correctness |
-| [Prompt-Injection Detector](../04-red-teaming-safety/prompt-injection-detector/) | Baseline | Auditable defensive patterns with precision/recall scoring | Pattern matching cannot cover novel attacks |
+| [Inter-Annotator Agreement](../03-rlhf-preference-data/inter-annotator-agreement/) | Production-oriented | Installed `agreement` command validates panels and reports pair coverage, Cohen, and Fleiss metrics | Agreement does not prove label correctness |
+| [Prompt-Injection Detector](../04-red-teaming-safety/prompt-injection-detector/) | Production-oriented | Installed `detect-injections` command supports bounded scans and labeled evaluation | Pattern matching cannot cover novel attacks |
 
 ## Audit standard
 

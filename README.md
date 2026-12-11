@@ -108,6 +108,8 @@ ai-training-lab prepare-sft raw.jsonl sft.jsonl --report sft-report.json
 ai-training-lab split labeled.jsonl splits/ --ratios 0.7,0.15,0.15 --seed 42
 ai-training-lab evaluate-tools catalog.json calls.jsonl --output tool-report.json
 ai-training-lab judge-pairs verdicts.jsonl --a-name model-a --b-name model-b --output judge-report.json
+ai-training-lab agreement annotations.jsonl --output agreement-report.json
+ai-training-lab detect-injections documents.jsonl --output injection-report.json
 ai-training-lab test-all
 ```
 
@@ -120,7 +122,10 @@ labels, and writes deterministic `train.jsonl`, `val.jsonl`, and `test.jsonl` fi
 `split-report.json`. Tool evaluation separately reports schema validity, tool selection,
 and exact argument accuracy from provider-agnostic recorded calls. Pairwise judging
 combines order-swapped verdicts conservatively and reports judge consistency and
-position bias rather than hiding disagreements in a single score.
+position bias rather than hiding disagreements in a single score. Agreement analysis
+reports pair coverage, Cohen's kappa, and Fleiss' kappa only when coverage is balanced.
+Injection scanning exposes matched signal categories and adds precision, recall, F1,
+and confusion counts when labels are supplied.
 
 Every project is tested in its own subprocess. Projects are intentionally
 self-contained and may reuse short module names such as `eval` or `run`; process

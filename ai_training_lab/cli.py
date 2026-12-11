@@ -11,7 +11,9 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from ai_training_lab import __version__
+from ai_training_lab.agreement import evaluate_annotation_file
 from ai_training_lab.dataio import write_json_atomic as _write_json_atomic
+from ai_training_lab.injection import scan_injection_file
 from ai_training_lab.pairwise import evaluate_judgement_file
 from ai_training_lab.sft import SFTPreparer, prepare_sft_file
 from ai_training_lab.splitting import parse_ratios, split_jsonl_file
@@ -260,6 +262,16 @@ def _build_parser() -> argparse.ArgumentParser:
     judge.add_argument("--a-name", default="a", help="name for the first model")
     judge.add_argument("--b-name", default="b", help="name for the second model")
 
+    agreement = commands.add_parser("agreement", help="measure inter-annotator agreement")
+    agreement.add_argument("input", type=Path, help="JSONL item, annotator, and label records")
+    agreement.add_argument("--output", type=Path, help="optional JSON report path")
+
+    injection = commands.add_parser("detect-injections", help="scan JSONL text for prompt-injection signals")
+    injection.add_argument("input", type=Path, help="JSONL id/text records, optionally labeled")
+    injection.add_argument("--output", type=Path, help="optional JSON report path")
+    injection.add_argument("--threshold", type=int, default=1, help="signal categories required to flag")
+    injection.add_argument("--max-text-chars", type=int, default=100_000)
+
     commands.add_parser("test-all", help="run every project test suite in isolation")
     return parser
 
@@ -346,6 +358,14 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         if args.command == "judge-pairs":
             report = evaluate_judgement_file(args.input, args.output, args.a_name, args.b_name)
+            print(json.dumps(report, indent=2))
+            return 0
+        if args.command == "agreement":
+            report = evaluate_annotation_file(args.input, args.output)
+            print(json.dumps(report, indent=2))
+            return 0
+        if args.command == "detect-injections":
+            report = scan_injection_file(args.input, args.output, args.threshold, args.max_text_chars)
             print(json.dumps(report, indent=2))
             return 0
         root = _find_source_root()
