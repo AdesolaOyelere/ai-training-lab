@@ -54,3 +54,5 @@ jobs:
             tests/fixtures/annotations.jsonl --output /tmp/agreement-report.json
           /tmp/ai-training-lab-wheel/bin/ai-training-lab detect-injections \
             tests/fixtures/injections.jsonl --output /tmp/injection-report.json
+          /tmp/ai-training-lab-wheel/bin/ai-training-lab run-eval \
+            tests/fixtures/eval-manifest.json /tmp/eval-bundle

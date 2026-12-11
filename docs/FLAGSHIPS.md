@@ -22,3 +22,11 @@ The repository uses three maturity levels. They describe intended use, not code 
 ## Audit standard
 
 Flagships were selected for clear public value, deterministic offline execution, committed examples, documented limitations, and unit-tested cores. Promotion to production-oriented additionally requires a practical command-line surface and failure behaviour suitable for automation. Future maturity changes should be justified by tests and documentation rather than project count.
+
+## Integrated workflow
+
+The installed `run-eval` command composes the four evaluation flagships into one
+manifest-driven suite. It records content hashes, evaluates explicit minimum and
+maximum metric gates, preserves reports for failed quality gates, and publishes output
+directories transactionally. This is the recommended surface for CI and repeatable
+model-release evaluation; the individual commands remain useful for exploration.

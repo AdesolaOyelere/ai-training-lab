@@ -26,6 +26,9 @@ All notable changes to AI Training Lab are documented here. This project follows
   kappa, plus Fleiss' kappa only for valid balanced annotation panels.
 - Added `detect-injections` for bounded labeled or unlabeled JSONL scans, transparent
   signal categories, strict dataset validation, and classification metrics.
+- Added a manifest-driven `run-eval` orchestrator with nested metric gates, SHA-256
+  provenance, deterministic summaries, transactional report bundles, and CI-friendly
+  pass/fail exit codes.
 
 ## [1.0.0] — 2026-12-02
 

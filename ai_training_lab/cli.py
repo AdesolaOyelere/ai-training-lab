@@ -15,6 +15,7 @@ from ai_training_lab.agreement import evaluate_annotation_file
 from ai_training_lab.dataio import write_json_atomic as _write_json_atomic
 from ai_training_lab.injection import scan_injection_file
 from ai_training_lab.pairwise import evaluate_judgement_file
+from ai_training_lab.runner import run_evaluation
 from ai_training_lab.sft import SFTPreparer, prepare_sft_file
 from ai_training_lab.splitting import parse_ratios, split_jsonl_file
 from ai_training_lab.tool_eval import evaluate_tool_file
@@ -272,6 +273,10 @@ def _build_parser() -> argparse.ArgumentParser:
     injection.add_argument("--threshold", type=int, default=1, help="signal categories required to flag")
     injection.add_argument("--max-text-chars", type=int, default=100_000)
 
+    run_eval = commands.add_parser("run-eval", help="run a reproducible manifest-driven evaluation suite")
+    run_eval.add_argument("manifest", type=Path, help="JSON evaluation manifest")
+    run_eval.add_argument("output_dir", type=Path, help="new directory for the report bundle")
+
     commands.add_parser("test-all", help="run every project test suite in isolation")
     return parser
 
@@ -368,6 +373,10 @@ def main(argv: list[str] | None = None) -> int:
             report = scan_injection_file(args.input, args.output, args.threshold, args.max_text_chars)
             print(json.dumps(report, indent=2))
             return 0
+        if args.command == "run-eval":
+            report = run_evaluation(args.manifest, args.output_dir)
+            print(json.dumps(report, indent=2))
+            return 0 if report["passed"] else 1
         root = _find_source_root()
         if root is None:
             print("error: test-all requires an AI Training Lab source checkout", file=sys.stderr)

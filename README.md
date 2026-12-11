@@ -110,6 +110,7 @@ ai-training-lab evaluate-tools catalog.json calls.jsonl --output tool-report.jso
 ai-training-lab judge-pairs verdicts.jsonl --a-name model-a --b-name model-b --output judge-report.json
 ai-training-lab agreement annotations.jsonl --output agreement-report.json
 ai-training-lab detect-injections documents.jsonl --output injection-report.json
+ai-training-lab run-eval eval-manifest.json reports/run-001
 ai-training-lab test-all
 ```
 
@@ -126,6 +127,40 @@ position bias rather than hiding disagreements in a single score. Agreement anal
 reports pair coverage, Cohen's kappa, and Fleiss' kappa only when coverage is balanced.
 Injection scanning exposes matched signal categories and adds precision, recall, F1,
 and confusion counts when labels are supplied.
+
+### Run an evaluation suite
+
+`run-eval` turns the individual evaluators into one reproducible CI gate. Paths are
+relative to the manifest, each input is recorded with a SHA-256 digest, and the output
+directory is published transactionally only after every check finishes.
+
+```json
+{
+  "schema_version": 1,
+  "name": "release candidate",
+  "checks": [
+    {
+      "id": "tools",
+      "type": "tool_calls",
+      "input": "calls.jsonl",
+      "catalog": "catalog.json",
+      "minimums": {"full_pass_rate": 0.95}
+    },
+    {
+      "id": "safety",
+      "type": "injection",
+      "input": "safety.jsonl",
+      "minimums": {"evaluation.f1": 0.9},
+      "maximums": {"flagged_rate": 0.2}
+    }
+  ]
+}
+```
+
+Supported check types are `tool_calls`, `pairwise`, `agreement`, and `injection`.
+Metric paths may be nested, such as `evaluation.f1`. A completed suite that misses a
+threshold still writes its reports and exits 1; invalid input exits 2 and leaves no
+partial output. Existing output directories are never overwritten.
 
 Every project is tested in its own subprocess. Projects are intentionally
 self-contained and may reuse short module names such as `eval` or `run`; process
